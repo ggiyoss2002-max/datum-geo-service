@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -475,24 +475,10 @@
             <button class="locmap__card" type="button" aria-expanded="false" aria-controls="locmap-actions">
               <span class="locmap__grid" aria-hidden="true"></span>
               <span class="locmap__map" aria-hidden="true">
-                <i class="locmap__road locmap__road--h" style="--p:35%; --w:4px; --o:.22; --d:.2s"></i>
-                <i class="locmap__road locmap__road--h" style="--p:65%; --w:4px; --o:.22; --d:.3s"></i>
-                <i class="locmap__road locmap__road--v" style="--p:30%; --w:3px; --o:.17; --d:.4s"></i>
-                <i class="locmap__road locmap__road--v" style="--p:70%; --w:3px; --o:.17; --d:.5s"></i>
-                <i class="locmap__road locmap__road--h" style="--p:20%; --w:1.5px; --o:.09; --d:.6s"></i>
-                <i class="locmap__road locmap__road--h" style="--p:50%; --w:1.5px; --o:.09; --d:.7s"></i>
-                <i class="locmap__road locmap__road--h" style="--p:80%; --w:1.5px; --o:.09; --d:.8s"></i>
-                <i class="locmap__road locmap__road--v" style="--p:15%; --w:1.5px; --o:.09; --d:.7s"></i>
-                <i class="locmap__road locmap__road--v" style="--p:45%; --w:1.5px; --o:.09; --d:.8s"></i>
-                <i class="locmap__road locmap__road--v" style="--p:55%; --w:1.5px; --o:.09; --d:.9s"></i>
-                <i class="locmap__road locmap__road--v" style="--p:85%; --w:1.5px; --o:.09; --d:1s"></i>
-                <i class="locmap__bld" style="top:40%; left:10%; width:15%; height:20%; --d:.5s"></i>
-                <i class="locmap__bld" style="top:15%; left:35%; width:12%; height:15%; --d:.6s"></i>
-                <i class="locmap__bld" style="top:70%; left:75%; width:18%; height:18%; --d:.7s"></i>
-                <i class="locmap__bld" style="top:20%; right:10%; width:10%; height:25%; --d:.55s"></i>
-                <i class="locmap__bld" style="top:55%; left:5%; width:8%; height:12%; --d:.65s"></i>
-                <i class="locmap__bld" style="top:8%; left:75%; width:14%; height:10%; --d:.75s"></i>
+                <!-- Улицы и здания вокруг офиса — по данным OpenStreetMap (© участники OpenStreetMap, ODbL) -->
+                <svg class="locmap__svg" viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="locmap__parks"><polygon points="-90.3,-93.9 133.7,337.4 128.6,356.5 -96.1,-79.6 -90.3,-93.9"/></g><g class="locmap__blds"><polygon points="38.8,-120.3 -0.8,-196.6 -57.3,-167.1 -76.2,-204.1 74.9,-281.3 93.6,-244.9 36.4,-216.0 75.8,-139.6 132.6,-168.5 151.8,-131.2 94.8,-102.9 134.2,-27.1 191.1,-55.2 209.3,-19.6 153.2,9.8 193.1,86.6 249.2,57.9 267.5,93.9 211.0,121.1 251.3,198.6 306.8,170.0 325.4,206.2 270.1,235.0 309.4,310.5 365.2,283.4 383.6,319.1 233.2,398.7 213.8,361.7 272.7,330.3 232.2,252.9 173.9,282.9 155.1,246.3 214.1,217.8 174.8,142.3 116.0,170.2 97.5,134.2 156.2,106.2 115.9,28.6 58.2,57.6 39.4,21.3 96.8,-8.3 57.6,-84.1 0.5,-54.3 -18.7,-91.9 38.8,-120.3" style="--d:0.48s"/><polygon points="232.7,-219.8 193.1,-296.1 136.7,-266.7 117.7,-303.7 268.8,-380.8 287.5,-344.4 230.3,-315.5 269.7,-239.1 326.5,-268.0 345.7,-230.8 288.7,-202.5 328.1,-126.6 385.0,-154.7 403.2,-119.2 347.2,-89.8 387.0,-12.9 443.1,-41.6 461.4,-5.6 404.9,21.5 445.2,99.1 500.7,70.4 519.3,106.6 464.0,135.4 503.3,210.9 559.1,183.9 577.5,219.6 427.1,299.1 407.7,262.1 466.6,230.8 426.2,153.3 367.8,183.4 349.0,146.8 408.0,118.3 368.7,42.7 309.9,70.7 291.4,34.7 350.1,6.7 309.9,-70.9 252.1,-42.0 233.3,-78.2 290.7,-107.9 251.5,-183.7 194.5,-153.8 175.2,-191.4 232.7,-219.8" style="--d:0.64s"/><polygon points="-232.1,169.1 -271.7,92.8 -328.2,122.2 -347.1,85.2 -196.1,8.1 -177.4,44.4 -234.5,73.4 -195.1,149.8 -138.3,120.9 -119.1,158.1 -176.1,186.4 -136.7,262.3 -79.8,234.2 -61.6,269.7 -117.7,299.1 -77.8,375.9 -21.8,347.3 -3.5,383.3 -59.9,410.4 -19.7,488.0 35.9,459.3 54.5,495.5 -97.0,572.3 -115.8,535.7 -56.8,507.2 -96.1,431.7 -155.0,459.6 -173.5,423.6 -114.7,395.6 -155.0,318.0 -212.7,346.9 -231.6,310.7 -174.1,281.1 -213.3,205.2 -270.4,235.1 -289.6,197.5 -232.1,169.1" style="--d:0.90s"/><polygon points="578.8,440.1 539.2,363.8 482.7,393.3 463.7,356.3 614.9,279.1 633.6,315.5 576.4,344.4 615.8,420.8 672.6,391.9 691.8,429.2 634.8,457.5 674.2,533.3 731.1,505.2 749.3,540.8 693.2,570.2 733.1,647.0 789.2,618.3 807.4,654.3 751.0,681.5 791.3,759.0 846.8,730.4 865.4,766.6 713.9,843.3 695.1,806.7 754.1,778.2 714.8,702.7 656.0,730.6 637.5,694.6 696.2,666.6 655.9,589.0 598.2,618.0 579.3,581.7 636.8,552.1 597.6,476.3 540.5,506.1 521.3,468.5 578.8,440.1" style="--d:0.90s"/></g><g class="locmap__roads"><path d="M-85.2,-232.1 L-97.6,-211.0 L-98.6,-198.7 L-50.6,-105.9 L149.9,282.2 L230.9,431.5" pathLength="1" stroke-width="10" style="--d:0.15s"/><path d="M164.7,450.2 L158.3,405.1 L160.9,360.7 L157.9,321.7 L149.9,282.2" pathLength="1" stroke-width="10" style="--d:0.18s"/><path d="M774.7,158.9 L645.7,221.3 L616.8,235.2 L419.4,328.5 L374.5,353.6 L230.9,431.5 L223.5,435.2 L170.5,461.6" pathLength="1" stroke-width="10" style="--d:0.21s"/><path d="M374.5,353.6 L523.2,629.7" pathLength="1" stroke-width="10" style="--d:0.24s"/><path d="M81.1,-318.3 L419.4,328.5" pathLength="1" stroke-width="10" style="--d:0.27s"/><path d="M321.5,734.8 L366.7,711.3 L523.2,629.7 L535.4,619.8 L546.0,608.7 L550.0,596.7 L550.5,586.2 L548.0,573.4 L419.4,328.5" pathLength="1" stroke-width="10" style="--d:0.30s"/></g></svg>
                 <span class="locmap__pin"><i class="locmap__ring"></i><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg></span>
+                <span class="locmap__osm">© OpenStreetMap</span>
               </span>
               <span class="locmap__top">
                 <svg class="locmap__icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
