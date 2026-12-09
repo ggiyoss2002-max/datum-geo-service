@@ -32,6 +32,7 @@ const HILLS = [              // x, z, высота, ширина
   [-1.9, 1.5, 0.45, 0.8],
   [0.8, 1.8, 0.5, 0.9],
 ];
+const MAX_YAW = 0.26;        // самый сильный поворот рельефа (покачивание + курсор)
 const PINS = [[1.6, -0.5], [-0.7, 0.2], [3.0, 0.8], [-2.7, -0.9]];
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -110,35 +111,40 @@ async function start() {
   const group = new THREE.Group();
   scene.add(group);
 
-  /* --- геометрия рельефа --- */
-  const W = 11, D = 7.2, SX = 240, SZ = Math.round(SX * D / W);
-  const geo = new THREE.PlaneGeometry(W, D, SX, SZ);
-  geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position;
-  const colors = new Float32Array(pos.count * 3);
-  const mask = new Float32Array(pos.count);
-  const white = new THREE.Color(0xf4f4f6), red = new THREE.Color(0xfe0028), deep = new THREE.Color(0x9a001a), c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) mask[i] = blob(pos.getX(i), pos.getZ(i)) > 0 ? 1 : 0;
-  // убираем треугольники целиком снаружи «острова» — иначе они отбрасывают прямоугольную тень
-  const idx = geo.index.array, keep = [], onEdge = new Uint8Array(pos.count);
-  for (let i = 0; i < idx.length; i += 3) {
-    if (mask[idx[i]] + mask[idx[i + 1]] + mask[idx[i + 2]] > 0) {
-      keep.push(idx[i], idx[i + 1], idx[i + 2]);
-      for (let k = 0; k < 3; k++) if (!mask[idx[i + k]]) onEdge[idx[i + k]] = 1;
+  /* --- геометрия рельефа ---
+     Сетка из колец, повторяющих контур «острова» (а не квадратная): так край получается
+     гладким. У края кольца идут гуще, чтобы скругление белого основания было ровным. */
+  const SEG = 640;                                  // точек на кольце
+  const ms = [];                                    // m = blob: 1 в центре, 0 на краю
+  for (let j = 1; j <= 150; j++) ms.push(1 - 0.94 * j / 150);       // 1 → 0.06
+  for (let j = 1; j <= 36; j++) ms.push(0.06 * (1 - j / 36));       // 0.06 → 0 (край)
+  const edgeR = (a) => 1 + 0.09 * Math.sin(3 * a + 0.7) + 0.06 * Math.sin(5 * a + 2.1) + 0.035 * Math.sin(9 * a);
+  const count = 1 + ms.length * SEG;
+  const xyz = new Float32Array(count * 3);          // точка 0 — центр
+  ms.forEach((m, k) => {
+    for (let s = 0; s < SEG; s++) {
+      const a = (s / SEG) * Math.PI * 2, r = (1 - m) * edgeR(a);
+      xyz.set([4.5 * r * Math.cos(a), 0, 2.9 * r * Math.sin(a)], (1 + k * SEG + s) * 3);
+    }
+  });
+  const at = (k, s) => 1 + k * SEG + (s % SEG);
+  const tris = [];
+  for (let s = 0; s < SEG; s++) tris.push(0, at(0, s + 1), at(0, s));
+  for (let k = 0; k < ms.length - 1; k++) {
+    for (let s = 0; s < SEG; s++) {
+      const a = at(k, s), b = at(k, s + 1), c = at(k + 1, s), d = at(k + 1, s + 1);
+      tris.push(a, b, c, b, d, c);
     }
   }
-  geo.setIndex(keep);
-  // наружные точки краевых треугольников ставим ровно на контур «острова»:
-  // иначе край повторяет квадратную сетку и выглядит зубчатым
-  for (let i = 0; i < pos.count; i++) {
-    if (!onEdge[i]) continue;
-    const x = pos.getX(i), z = pos.getZ(i);
-    const k = 1 / (1 - blob(x, z));   // blob = 1 - r/edge, значит граница при r * k
-    pos.setX(i, x * k * 0.999); pos.setZ(i, z * k * 0.999);
-    mask[i] = 1;
-  }
-  for (let i = 0; i < pos.count; i++) {
-    const y = heightAt(pos.getX(i), pos.getZ(i));
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(xyz, 3));
+  geo.setIndex(tris);
+  const pos = geo.attributes.position;
+  const colors = new Float32Array(count * 3);
+  const mask = new Float32Array(count).fill(1);
+  const white = new THREE.Color(0xf4f4f6), red = new THREE.Color(0xfe0028), deep = new THREE.Color(0x9a001a), c = new THREE.Color();
+  for (let i = 0; i < count; i++) {
+    const y = i >= count - SEG ? BASE : heightAt(pos.getX(i), pos.getZ(i));   // крайнее кольцо — ровно низ основания
     pos.setY(i, y);
     const t = Math.max(0, y) / 1.8;
     c.copy(white).lerp(red, smooth(0.03, 0.2, t)).lerp(deep, smooth(0.32, 0.95, t) * 0.85);
@@ -218,10 +224,29 @@ async function start() {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const k = Math.max(1, 1.55 / camera.aspect);   // на узком экране отодвигаем камеру
-    camera.position.set(0, 6.1 * k, 11.8 * k);
-    camera.lookAt(0, 0.15, 0);
     camera.updateProjectionMatrix();
+    // отодвигаем камеру, пока весь контур (при самом сильном повороте) не влезет в блок с запасом
+    const outline = [], p = new THREE.Vector3();
+    for (let s = 0; s < 96; s++) {
+      const a = (s / 96) * Math.PI * 2, r = edgeR(a) * 1.01;
+      outline.push([4.5 * r * Math.cos(a), 2.9 * r * Math.sin(a)]);
+    }
+    const fits = () => {
+      camera.updateMatrixWorld();
+      for (const yaw of [-MAX_YAW, MAX_YAW]) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        for (const [x, z] of outline) for (const y of [BASE, 0.1]) {
+          p.set(x * cy + z * sy, y, -x * sy + z * cy).project(camera);
+          if (Math.abs(p.x) > 0.95 || Math.abs(p.y) > 0.95) return false;
+        }
+      }
+      return true;
+    };
+    for (let k = 0.9; k < 3; k += 0.02) {
+      camera.position.set(0, 6.1 * k, 11.8 * k);
+      camera.lookAt(0, 0.15, 0);
+      if (fits()) break;
+    }
   }
   new ResizeObserver(resize).observe(box);
   resize();
@@ -279,8 +304,8 @@ async function start() {
     uniforms.uStrength.value += (strengthTarget - uniforms.uStrength.value) * Math.min(1, dt * 6);
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, dt * 3);
     tilt.y += (tilt.ty - tilt.y) * Math.min(1, dt * 3);
-    const idle = reduce ? 0 : Math.sin(clock * 0.25) * 0.1;
-    group.rotation.y = idle + tilt.x * 0.22;
+    const idle = reduce ? 0 : Math.sin(clock * 0.25) * 0.08;
+    group.rotation.y = idle + tilt.x * 0.18;           // в сумме не больше MAX_YAW
     group.rotation.x = -tilt.y * 0.07;
     uniforms.uScan.value = reduce ? -9 : ((clock * 0.9) % 14) - 7;
     pins.forEach((p) => { p.head.position.y = p.baseY + (reduce ? 0 : Math.sin(clock * 1.6 + p.phase) * 0.04); });
