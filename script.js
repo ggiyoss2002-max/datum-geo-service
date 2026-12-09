@@ -6,6 +6,11 @@ const CONTACTS = {
   phoneText: "+998 98 011 00 01",      // как показывать на сайте
   email: "datumgeoservice@gmail.com",  // сюда приходят заявки с формы (сервис FormSubmit)
   telegram: "",                        // ник в Telegram без @. Пусто — ссылки на Telegram скрыты
+  office: {                            // офис на карте (блок «Контакты»)
+    lat: 41.2025329,
+    lng: 69.2372588,
+    link: "https://maps.app.goo.gl/gsr1jqmmvNHZU4VH9",   // карточка «DATUM инженерная компания» в Google Картах
+  },
 };
 
 /* ---------- Языки: ru и uz ---------- */
@@ -64,6 +69,50 @@ function fillContacts() {
   document.querySelectorAll("[data-phone-link]").forEach((a) => { a.href = `tel:${CONTACTS.phone}`; });
   document.querySelectorAll("[data-telegram-row]").forEach((row) => { row.hidden = !tg; });
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+  const { lat, lng, link } = CONTACTS.office;
+  document.querySelectorAll("[data-map-link]").forEach((a) => { a.href = link; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-map-route]").forEach((a) => { a.href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`; });
+  document.querySelectorAll("[data-map-yandex]").forEach((a) => { a.href = `https://yandex.uz/maps/?pt=${lng},${lat}&z=17&l=map&rtext=~${lat},${lng}`; });
+}
+
+/* ---------- Офис: карточка-карта ----------
+   Наклоняется за курсором (пружина), по клику раскрывается: рисуются улицы, падает метка,
+   появляются адрес и кнопки маршрута. */
+function initLocMap() {
+  const box = document.querySelector("[data-locmap]");
+  if (!box) return;
+  const card = box.querySelector(".locmap__card");
+  const links = box.querySelectorAll(".locmap__actions a");
+  const setOpen = (open) => {
+    box.classList.toggle("is-open", open);
+    card.setAttribute("aria-expanded", String(open));
+    links.forEach((a) => (a.tabIndex = open ? 0 : -1));
+  };
+  card.addEventListener("click", () => setOpen(!box.classList.contains("is-open")));
+
+  if (matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches) return;
+  // пружина: как useSpring(stiffness 300, damping 30)
+  const st = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
+  let raf = 0, last = 0;
+  const tick = (now) => {
+    const dt = Math.min(0.032, (now - (last || now)) / 1000 || 0.016); last = now;
+    for (const k of ["x", "y"]) {
+      const v = "v" + k, f = 300 * (st["t" + k] - st[k]) - 30 * st[v];
+      st[v] += f * dt; st[k] += st[v] * dt;
+    }
+    card.style.transform = `perspective(1000px) rotateX(${st.x.toFixed(2)}deg) rotateY(${st.y.toFixed(2)}deg)`;
+    const moving = Math.abs(st.tx - st.x) + Math.abs(st.ty - st.y) + Math.abs(st.vx) + Math.abs(st.vy) > 0.01;
+    raf = moving ? requestAnimationFrame(tick) : 0;
+    if (!raf) last = 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const clamp = (v) => Math.max(-1, Math.min(1, v));
+  box.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    const dx = clamp((e.clientX - (r.left + r.width / 2)) / 50), dy = clamp((e.clientY - (r.top + r.height / 2)) / 50);
+    st.tx = -dy * 8; st.ty = dx * 8; kick();
+  });
+  box.addEventListener("pointerleave", () => { st.tx = 0; st.ty = 0; kick(); });
 }
 
 /* ---------- Форма заявки → почта (FormSubmit) ----------
@@ -276,6 +325,61 @@ function initScene() {
   });
 }
 
+/* ---------- Проекты клиентов: клик по логотипу открывает карточку ----------
+   Тексты — в texts.js («cases»), логотип берётся из самой кнопки. */
+function initCases() {
+  const dlg = document.getElementById("case");
+  const buttons = [...document.querySelectorAll(".client[data-case]")];
+  if (!dlg || !buttons.length) return;
+  const $ = (sel) => dlg.querySelector(sel);
+  const disp = (v) => v.replace(/ʻ/g, "‘");            // в заголовочном шрифте нет «ʻ»
+  const esc = (v) => v.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  let cur = 0, opener = null;
+
+  function render() {
+    const list = t("cases") || [];
+    const c = list[cur];
+    if (!c) return;
+    const img = buttons[cur].querySelector("img");
+    $(".case__logo img").src = img.getAttribute("src");
+    $(".case__client").textContent = disp(c.client);
+    $(".case__meta").textContent = `${c.place} · ${c.year}`;
+    $(".case__count").textContent = `${cur + 1} / ${buttons.length}`;
+    $(".case__title").textContent = disp(c.title);
+    $(".case__task").textContent = c.task;
+    $(".case__works").innerHTML = c.works.map((w) => `<li>${esc(w)}</li>`).join("");
+    $(".case__nums").innerHTML = c.nums.map(([n, l]) => `<li><b>${esc(disp(n))}</b><span>${esc(l)}</span></li>`).join("");
+    const main = $(".case__main");
+    main.scrollTop = 0;
+    main.classList.remove("is-swap"); void main.offsetWidth; main.classList.add("is-swap");
+  }
+  function open(i) {
+    cur = i; render();
+    if (!dlg.open) dlg.showModal();
+  }
+  function step(d) { cur = (cur + d + buttons.length) % buttons.length; render(); }
+
+  buttons.forEach((b, i) => b.addEventListener("click", () => { opener = b; open(i); }));
+  dlg.querySelectorAll("[data-case-step]").forEach((b) => b.addEventListener("click", () => step(+b.dataset.caseStep)));
+  $("[data-case-close]").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });   // клик по затемнению
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
+  });
+  dlg.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+  $("[data-case-cta]").addEventListener("click", (e) => {
+    e.preventDefault();
+    opener = null;
+    dlg.close();
+    const comment = document.querySelector('#lead-form [name="comment"]');
+    const c = (t("cases") || [])[cur];
+    if (comment && c && !comment.value) comment.value = `${t("case.similar")}: ${c.title}`;
+    document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
+  });
+  document.addEventListener("datum:lang", () => { if (dlg.open) render(); });
+}
+
 /* ---------- Запуск ---------- */
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 fillContacts();
@@ -287,3 +391,5 @@ initSpy();
 initCount();
 initScrollFx();
 initSteps();
+initCases();
+initLocMap();

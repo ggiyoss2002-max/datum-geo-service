@@ -109,7 +109,7 @@
 
           <p class="coords">
             <span class="coords__pin"></span>
-            <span><span class="coords__city" data-i18n="hero.office">Офис в Ташкенте</span><span class="coords__num">41°17′58″ N · 69°14′24″ E</span></span>
+            <span><span class="coords__city" data-i18n="hero.office">Офис в Ташкенте</span><span class="coords__num">41°12′09″ N · 69°14′14″ E</span></span>
           </p>
         </div>
       </div>
@@ -126,13 +126,16 @@
 
       <!-- ============ КЛИЕНТЫ (логотипы-заглушки, заменить на настоящие в assets/clients) ============ -->
       <div class="wrap clients" id="clients">
-        <p class="clients__title" data-i18n="clients.title">Нам доверяют</p>
+        <div class="clients__head">
+          <p class="clients__title" data-i18n="clients.title">Нам доверяют</p>
+          <p class="clients__hint" data-i18n="clients.hint">Нажмите на логотип — покажем, что сделали</p>
+        </div>
         <ul class="clients__list">
-          <li><img src="assets/clients/logo-1.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
-          <li><img src="assets/clients/logo-2.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
-          <li><img src="assets/clients/logo-3.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
-          <li><img src="assets/clients/logo-4.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
-          <li><img src="assets/clients/logo-5.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
+          <li><button class="client" type="button" data-case="0" aria-haspopup="dialog"><img src="assets/clients/logo-1.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"><span class="client__more" aria-hidden="true"><span data-i18n="clients.more">Смотреть проект</span><svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
+          <li><button class="client" type="button" data-case="1" aria-haspopup="dialog"><img src="assets/clients/logo-2.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"><span class="client__more" aria-hidden="true"><span data-i18n="clients.more">Смотреть проект</span><svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
+          <li><button class="client" type="button" data-case="2" aria-haspopup="dialog"><img src="assets/clients/logo-3.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"><span class="client__more" aria-hidden="true"><span data-i18n="clients.more">Смотреть проект</span><svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
+          <li><button class="client" type="button" data-case="3" aria-haspopup="dialog"><img src="assets/clients/logo-4.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"><span class="client__more" aria-hidden="true"><span data-i18n="clients.more">Смотреть проект</span><svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
+          <li><button class="client" type="button" data-case="4" aria-haspopup="dialog"><img src="assets/clients/logo-5.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"><span class="client__more" aria-hidden="true"><span data-i18n="clients.more">Смотреть проект</span><svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
         </ul>
       </div>
     </section>
@@ -463,8 +466,53 @@
             <div><dt data-i18n="contact.phone">Телефон</dt><dd><a data-phone href="tel:+998980110001">+998 98 011 00 01</a></dd></div>
             <div><dt data-i18n="contact.email">Почта</dt><dd><a data-email href="mailto:datumgeoservice@gmail.com">datumgeoservice@gmail.com</a></dd></div>
             <div data-telegram-row hidden><dt>Telegram</dt><dd><a data-telegram href="#" target="_blank" rel="noopener">Telegram</a></dd></div>
-            <div><dt data-i18n="contact.office">Офис</dt><dd data-i18n="contact.address">Ташкент</dd></div>
+            <div><dt data-i18n="contact.office">Офис</dt><dd><a data-map-link href="#office" data-i18n="contact.address">Tashkent Index C02-2055, 200200, Ташкент</a></dd></div>
           </dl>
+
+          <!-- Офис: карточка-карта. Наклоняется за курсором, по клику раскрывается.
+               Координаты и ссылки — в script.js, CONTACTS.office -->
+          <div class="locmap" data-locmap>
+            <button class="locmap__card" type="button" aria-expanded="false" aria-controls="locmap-actions">
+              <span class="locmap__grid" aria-hidden="true"></span>
+              <span class="locmap__map" aria-hidden="true">
+                <i class="locmap__road locmap__road--h" style="--p:35%; --w:4px; --o:.22; --d:.2s"></i>
+                <i class="locmap__road locmap__road--h" style="--p:65%; --w:4px; --o:.22; --d:.3s"></i>
+                <i class="locmap__road locmap__road--v" style="--p:30%; --w:3px; --o:.17; --d:.4s"></i>
+                <i class="locmap__road locmap__road--v" style="--p:70%; --w:3px; --o:.17; --d:.5s"></i>
+                <i class="locmap__road locmap__road--h" style="--p:20%; --w:1.5px; --o:.09; --d:.6s"></i>
+                <i class="locmap__road locmap__road--h" style="--p:50%; --w:1.5px; --o:.09; --d:.7s"></i>
+                <i class="locmap__road locmap__road--h" style="--p:80%; --w:1.5px; --o:.09; --d:.8s"></i>
+                <i class="locmap__road locmap__road--v" style="--p:15%; --w:1.5px; --o:.09; --d:.7s"></i>
+                <i class="locmap__road locmap__road--v" style="--p:45%; --w:1.5px; --o:.09; --d:.8s"></i>
+                <i class="locmap__road locmap__road--v" style="--p:55%; --w:1.5px; --o:.09; --d:.9s"></i>
+                <i class="locmap__road locmap__road--v" style="--p:85%; --w:1.5px; --o:.09; --d:1s"></i>
+                <i class="locmap__bld" style="top:40%; left:10%; width:15%; height:20%; --d:.5s"></i>
+                <i class="locmap__bld" style="top:15%; left:35%; width:12%; height:15%; --d:.6s"></i>
+                <i class="locmap__bld" style="top:70%; left:75%; width:18%; height:18%; --d:.7s"></i>
+                <i class="locmap__bld" style="top:20%; right:10%; width:10%; height:25%; --d:.55s"></i>
+                <i class="locmap__bld" style="top:55%; left:5%; width:8%; height:12%; --d:.65s"></i>
+                <i class="locmap__bld" style="top:8%; left:75%; width:14%; height:10%; --d:.75s"></i>
+                <span class="locmap__pin"><i class="locmap__ring"></i><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg></span>
+              </span>
+              <span class="locmap__top">
+                <svg class="locmap__icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+                <span class="locmap__live"><i></i><span data-i18n="map.status">Офис</span></span>
+              </span>
+              <span class="locmap__bottom">
+                <span class="locmap__title" data-i18n="map.place">DATUM · Ташкент</span>
+                <span class="locmap__more">
+                  <span class="locmap__addr" data-i18n="contact.address">Tashkent Index C02-2055, 200200, Ташкент</span>
+                  <span class="locmap__coords">41.2025° N, 69.2373° E</span>
+                </span>
+                <span class="locmap__line"></span>
+              </span>
+            </button>
+            <div class="locmap__actions" id="locmap-actions">
+              <a class="btn locmap__btn locmap__btn--main" data-map-route href="#" target="_blank" rel="noopener" tabindex="-1"><span data-i18n="map.route">Проложить маршрут</span><svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="btn locmap__btn" data-map-yandex href="#" target="_blank" rel="noopener" tabindex="-1" data-i18n="map.yandex">Яндекс Карты</a>
+            </div>
+            <p class="locmap__hint" aria-hidden="true" data-i18n="map.hint">Нажмите, чтобы открыть карту</p>
+          </div>
         </div>
 
         <form class="form" id="lead-form" novalidate data-reveal>
@@ -497,8 +545,34 @@
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
       </div>
+
     </section>
   </main>
+
+  <!-- ============ КАРТОЧКА ПРОЕКТА: открывается по клику на логотип клиента. Тексты — в texts.js, «cases» ============ -->
+  <dialog class="case" id="case" aria-labelledby="case-title">
+    <div class="case__box">
+      <button class="case__close" type="button" data-case-close aria-label="Закрыть" data-i18n-attr="aria-label:case.close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <aside class="case__side">
+        <div class="case__logo"><img alt="" width="160" height="48"></div>
+        <p class="case__client"></p>
+        <p class="case__meta"></p>
+        <div class="case__nav">
+          <button type="button" data-case-step="-1" aria-label="Предыдущий проект" data-i18n-attr="aria-label:case.prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4.5-4.5L5 10l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="case__count"></span>
+          <button type="button" data-case-step="1" aria-label="Следующий проект" data-i18n-attr="aria-label:case.next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </aside>
+      <div class="case__main">
+        <p class="eyebrow" data-i18n="case.label">Что мы сделали</p>
+        <h3 class="case__title" id="case-title"></h3>
+        <p class="case__task"></p>
+        <ul class="case__works"></ul>
+        <ul class="case__nums"></ul>
+        <a class="btn btn--red btn--lg case__cta" href="#contacts" data-case-cta><span data-i18n="case.cta">Обсудить похожий объект</span><svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ============ 10. ПОДВАЛ ============ -->
   <footer class="footer">
@@ -528,6 +602,6 @@
   <script src="texts.js"></script>
   <script src="script.js"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script src="terrain.js?v=3"></script>
+  <script src="terrain.js?v=4"></script>
 </body>
 </html>

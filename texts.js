@@ -161,7 +161,70 @@ window.I18N = {
     "contact.phone": "Телефон",
     "contact.email": "Почта",
     "contact.office": "Офис",
-    "contact.address": "Ташкент",
+    "contact.address": "Tashkent Index C02-2055, 200200, Ташкент",
+    "clients.hint": "Нажмите на логотип — покажем, что сделали",
+    "clients.more": "Смотреть проект",
+    "case.label": "Что мы сделали",
+    "case.cta": "Обсудить похожий объект",
+    "case.close": "Закрыть",
+    "case.similar": "Похожий объект",
+    "case.prev": "Предыдущий проект",
+    "case.next": "Следующий проект",
+    "map.route": "Проложить маршрут",
+    "map.yandex": "Яндекс Карты",
+    "map.status": "Офис",
+    "map.place": "DATUM · Ташкент",
+    "map.hint": "Нажмите, чтобы открыть карту",
+
+    /* Проекты клиентов: открываются по клику на логотип в блоке «Нам доверяют».
+       Порядок = порядок логотипов (logo-1 … logo-5). ⚠ ПРИМЕРЫ — заменить на реальные проекты. */
+    "cases": [
+      {
+        client: "Клиент 1",
+        title: "Жилой комплекс, 12 этажей",
+        place: "Ташкент, Мирзо-Улугбекский район",
+        year: "2025",
+        task: "Нужны были данные для рабочего проекта и экспертизы.",
+        works: ["Топографическая съёмка 1:500 — 4,2 га", "Бурение 6 скважин глубиной до 25 м", "Лабораторные испытания 48 образцов грунта", "Технический отчёт для экспертизы"],
+        nums: [["4,2 га", "съёмка участка"], ["6", "скважин"], ["14 дней", "от выезда до отчёта"]],   // [цифра, подпись]
+      },
+      {
+        client: "Клиент 2",
+        title: "Логистический склад",
+        place: "Ташкентская область, Зангиатинский район",
+        year: "2025",
+        task: "Нужно было быстро оценить грунты на большой площадке.",
+        works: ["Топографическая съёмка 1:500 — 9 га", "10 скважин глубиной до 15 м", "Определение уровня грунтовых вод", "Испытания грунтов на просадочность"],
+        nums: [["9 га", "съёмка"], ["10", "скважин"], ["18 дней", "общий срок"]],   // [цифра, подпись]
+      },
+      {
+        client: "Клиент 3",
+        title: "Школа на 600 мест",
+        place: "Самарканд",
+        year: "2024",
+        task: "Участок с перепадом высот, нужен был полный комплекс изысканий.",
+        works: ["Топографическая съёмка 1:500 — 2,8 га", "8 скважин глубиной до 20 м", "Лабораторные испытания 36 образцов", "Отчёт по инженерной геологии"],
+        nums: [["2,8 га", "съёмка"], ["8", "скважин"], ["12 дней", "срок"]],   // [цифра, подпись]
+      },
+      {
+        client: "Клиент 4",
+        title: "Торговый центр",
+        place: "Ташкент, Юнусабадский район",
+        year: "2024–2025",
+        task: "Геодезическое сопровождение на всех этапах строительства.",
+        works: ["Вынос осей здания в натуру", "Исполнительные съёмки по этапам", "Наблюдения за осадками фундамента"],
+        nums: [["7 мес.", "сопровождения"], ["24", "цикла наблюдений"], ["±2 мм", "точность"]],   // [цифра, подпись]
+      },
+      {
+        client: "Клиент 5",
+        title: "Дорога и инженерные сети",
+        place: "Наманганская область",
+        year: "2025",
+        task: "Изыскания по трассе для проекта дороги и сетей.",
+        works: ["Трассирование и съёмка полосы — 3,5 км", "Продольные и поперечные профили", "12 скважин вдоль трассы", "Испытания грунтов основания"],
+        nums: [["3,5 км", "трасса"], ["12", "скважин"], ["21 день", "срок"]],   // [цифра, подпись]
+      },
+    ],
 
     "form.name": "Имя",
     "form.phone": "Телефон",
@@ -334,7 +397,70 @@ window.I18N = {
     "contact.phone": "Telefon",
     "contact.email": "Pochta",
     "contact.office": "Ofis",
-    "contact.address": "Toshkent",
+    "contact.address": "Tashkent Index C02-2055, 200200, Toshkent",
+    "clients.hint": "Logotipni bosing — nima qilganimizni koʻrsatamiz",
+    "clients.more": "Loyihani koʻrish",
+    "case.label": "Biz nima qildik",
+    "case.cta": "Oʻxshash obyektni muhokama qilish",
+    "case.close": "Yopish",
+    "case.similar": "Oʻxshash obyekt",
+    "case.prev": "Oldingi loyiha",
+    "case.next": "Keyingi loyiha",
+    "map.route": "Yoʻnalish qurish",
+    "map.yandex": "Yandex Xaritalar",
+    "map.status": "Ofis",
+    "map.place": "DATUM · Toshkent",
+    "map.hint": "Xaritani ochish uchun bosing",
+
+    /* Проекты клиентов: открываются по клику на логотип в блоке «Нам доверяют».
+       Порядок = порядок логотипов (logo-1 … logo-5). ⚠ ПРИМЕРЫ — заменить на реальные проекты. */
+    "cases": [
+      {
+        client: "1-mijoz",
+        title: "Turar-joy majmuasi, 12 qavat",
+        place: "Toshkent, Mirzo Ulugʻbek tumani",
+        year: "2025",
+        task: "Ishchi loyiha va ekspertiza uchun maʼlumotlar kerak edi.",
+        works: ["Topografik syomka 1:500 — 4,2 ga", "Chuqurligi 25 m gacha boʻlgan 6 ta quduq", "48 ta grunt namunasining laboratoriya sinovlari", "Ekspertiza uchun texnik hisobot"],
+        nums: [["4,2 ga", "uchastka syomkasi"], ["6", "quduq"], ["14 kun", "chiqishdan hisobotgacha"]],   // [цифра, подпись]
+      },
+      {
+        client: "2-mijoz",
+        title: "Logistika ombori",
+        place: "Toshkent viloyati, Zangiota tumani",
+        year: "2025",
+        task: "Katta maydonda gruntlarni tez baholash kerak edi.",
+        works: ["Topografik syomka 1:500 — 9 ga", "Chuqurligi 15 m gacha boʻlgan 10 ta quduq", "Grunt suvlari sathini aniqlash", "Gruntlarni choʻkuvchanlikka sinash"],
+        nums: [["9 ga", "syomka"], ["10", "quduq"], ["18 kun", "umumiy muddat"]],   // [цифра, подпись]
+      },
+      {
+        client: "3-mijoz",
+        title: "600 oʻrinli maktab",
+        place: "Samarqand",
+        year: "2024",
+        task: "Balandlik farqi bor uchastka, toʻliq qidiruv ishlari kerak edi.",
+        works: ["Topografik syomka 1:500 — 2,8 ga", "Chuqurligi 20 m gacha boʻlgan 8 ta quduq", "36 ta namunaning laboratoriya sinovlari", "Muhandislik geologiyasi boʻyicha hisobot"],
+        nums: [["2,8 ga", "syomka"], ["8", "quduq"], ["12 kun", "muddat"]],   // [цифра, подпись]
+      },
+      {
+        client: "4-mijoz",
+        title: "Savdo markazi",
+        place: "Toshkent, Yunusobod tumani",
+        year: "2024–2025",
+        task: "Qurilishning barcha bosqichlarida geodezik kuzatuv.",
+        works: ["Bino oʻqlarini joyga koʻchirish", "Bosqichma-bosqich ijro syomkalari", "Poydevor choʻkishini kuzatish"],
+        nums: [["7 oy", "kuzatuv"], ["24", "kuzatuv sikli"], ["±2 mm", "aniqlik"]],   // [цифра, подпись]
+      },
+      {
+        client: "5-mijoz",
+        title: "Yoʻl va muhandislik tarmoqlari",
+        place: "Namangan viloyati",
+        year: "2025",
+        task: "Yoʻl va tarmoqlar loyihasi uchun trassa boʻyicha qidiruv ishlari.",
+        works: ["Trassalash va polosa syomkasi — 3,5 km", "Boʻylama va koʻndalang profillar", "Trassa boʻylab 12 ta quduq", "Asos gruntlarini sinash"],
+        nums: [["3,5 km", "trassa"], ["12", "quduq"], ["21 kun", "muddat"]],   // [цифра, подпись]
+      },
+    ],
 
     "form.name": "Ism",
     "form.phone": "Telefon",

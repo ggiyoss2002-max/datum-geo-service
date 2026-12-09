@@ -323,10 +323,27 @@ ul, ol { padding: 0; list-style: none; }
 .clients { display: flex; align-items: center; gap: 32px; margin-top: clamp(28px, 3vw, 40px); }
 .clients__title { flex-shrink: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
 .clients__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; flex: 1; }
-.clients__list li { display: grid; place-items: center; height: 72px; padding: 12px 18px; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--line); transition: border-color .3s, box-shadow .3s; }
-.clients__list li:hover { border-color: transparent; box-shadow: var(--shadow); }
-.clients__list img { width: 100%; max-width: 132px; height: auto; opacity: .6; filter: grayscale(1); transition: opacity .3s, filter .3s; }
-.clients__list li:hover img { opacity: 1; filter: none; }
+.clients__head { flex-shrink: 0; display: grid; gap: 6px; max-width: 190px; }
+.clients__hint { font-size: 13px; line-height: 1.35; color: var(--steel); }
+/* логотип-кнопка: при наведении — красный контур и подпись «Смотреть проект» */
+.client {
+  position: relative; width: 100%; height: 72px; padding: 12px 18px;
+  display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--line);
+  font: inherit; color: inherit;
+  transition: border-color .3s, box-shadow .3s, translate .35s var(--ease);
+}
+.client img { width: 100%; max-width: 132px; height: auto; opacity: .6; filter: grayscale(1); transition: opacity .3s, filter .3s, translate .35s var(--ease); }
+.client__more {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  background: var(--red); color: var(--white); font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+  translate: 0 100%; transition: translate .35s var(--ease);
+}
+.client__more svg { width: 13px; height: 13px; }
+.client:hover, .client:focus-visible { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), var(--shadow); translate: 0 -3px; }
+.client:hover img, .client:focus-visible img { opacity: 1; filter: none; translate: 0 -9px; }
+.client:hover .client__more, .client:focus-visible .client__more { translate: 0 0; }
 
 /* ---------- Общие секции ---------- */
 .section { position: relative; overflow: clip; padding-block: var(--section); }
@@ -578,6 +595,127 @@ ul, ol { padding: 0; list-style: none; }
 .contact__list a { text-decoration: none; }
 .contact__list a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* офис: карточка-карта (наклон за курсором, раскрытие по клику) */
+.locmap { position: relative; margin-top: 36px; --cw: 288px; --ch: 152px; }
+.locmap.is-open { --cw: min(440px, 100%); --ch: 300px; }
+.locmap__card {
+  position: relative; display: block; width: var(--cw); height: var(--ch); padding: 0; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.5); border-radius: 20px; background: var(--white); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer; user-select: none;
+  box-shadow: 0 30px 50px -24px rgba(70,0,10,.55);
+  transform-style: preserve-3d; will-change: transform;
+  transition: width .7s cubic-bezier(.3,1.3,.5,1), height .7s cubic-bezier(.3,1.3,.5,1), box-shadow .3s;
+}
+.locmap__card:hover { box-shadow: 0 36px 60px -24px rgba(70,0,10,.7); }
+.locmap__card:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+/* клетка-миллиметровка в свёрнутом виде */
+.locmap__grid {
+  position: absolute; inset: 0; opacity: .07; transition: opacity .3s;
+  background-image: linear-gradient(var(--ink) .5px, transparent .5px), linear-gradient(90deg, var(--ink) .5px, transparent .5px);
+  background-size: 20px 20px;
+}
+.locmap.is-open .locmap__grid { opacity: 0; }
+/* схема района */
+.locmap__map { position: absolute; inset: 0; background: var(--mist); opacity: 0; transition: opacity .4s .1s; }
+.locmap.is-open .locmap__map { opacity: 1; }
+.locmap__road { position: absolute; background: rgba(22,24,29,var(--o)); transition: transform .7s var(--ease); }
+.locmap__road--h { left: 0; right: 0; top: var(--p); height: var(--w); transform: scaleX(0); transform-origin: 0 50%; }
+.locmap__road--v { top: 0; bottom: 0; left: var(--p); width: var(--w); transform: scaleY(0); transform-origin: 50% 0; }
+.locmap.is-open .locmap__road { transform: none; transition-delay: var(--d); }
+.locmap__bld {
+  position: absolute; border-radius: 3px; background: rgba(94,101,112,.26); border: 1px solid rgba(94,101,112,.18);
+  opacity: 0; scale: .8; transition: opacity .4s, scale .4s var(--ease);
+}
+.locmap.is-open .locmap__bld { opacity: 1; scale: 1; transition-delay: var(--d); }
+.locmap__pin { position: absolute; left: 50%; top: 46%; width: 36px; height: 36px; margin: -36px 0 0 -18px; color: var(--red); scale: 0; translate: 0 -20px; transition: scale .5s cubic-bezier(.3,1.6,.5,1), translate .5s cubic-bezier(.3,1.6,.5,1); }
+.locmap__pin svg { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgba(254,0,40,.45)); }
+.locmap.is-open .locmap__pin { scale: 1; translate: 0 0; transition-delay: .35s; }
+.locmap__ring { position: absolute; left: 50%; bottom: -3px; width: 14px; height: 6px; margin-left: -7px; border-radius: 50%; background: rgba(254,0,40,.35); }
+.locmap.is-open .locmap__ring { animation: locPulse 1.8s .9s ease-out infinite; }
+@keyframes locPulse { to { scale: 4; opacity: 0; } }
+/* текст поверх */
+.locmap__top { position: absolute; z-index: 2; left: 18px; right: 18px; top: 16px; display: flex; align-items: center; justify-content: space-between; }
+.locmap__icon { width: 20px; height: 20px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .3s, filter .3s; filter: drop-shadow(0 0 4px rgba(254,0,40,.25)); }
+.locmap__card:hover .locmap__icon { filter: drop-shadow(0 0 8px rgba(254,0,40,.55)); }
+.locmap.is-open .locmap__icon { opacity: 0; }
+.locmap__live { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(22,24,29,.05); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); transition: scale .2s, background .2s; }
+.locmap.is-open .locmap__live { background: rgba(255,255,255,.9); }
+.locmap__card:hover .locmap__live { scale: 1.05; }
+.locmap__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: locBlink 2s ease-in-out infinite; }
+@keyframes locBlink { 50% { opacity: .35; } }
+.locmap__bottom { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: 10px; padding: 8px 10px 10px; border-radius: 12px; transition: background .4s; }
+.locmap.is-open .locmap__bottom { background: rgba(255,255,255,.92); box-shadow: 0 6px 16px -8px rgba(22,24,29,.25); }
+.locmap__title { display: block; font: 600 17px/1.2 var(--font-display); transition: translate .4s cubic-bezier(.3,1.5,.5,1); }
+.locmap__card:hover .locmap__title { translate: 4px 0; }
+.locmap__more { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s var(--ease), opacity .25s; }
+.locmap.is-open .locmap__more { max-height: 80px; opacity: 1; transition-delay: .2s; }
+.locmap__addr { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; }
+.locmap__coords { display: block; font: 500 11.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--steel); }
+.locmap__line { display: block; height: 2px; margin-top: 8px; background: var(--red); transform: scaleX(.3); transform-origin: 0 50%; transition: transform .4s ease-out; }
+.locmap__card:hover .locmap__line, .locmap.is-open .locmap__line { transform: none; }
+/* кнопки маршрута — появляются при раскрытии */
+.locmap__actions { display: flex; flex-wrap: wrap; gap: 10px; max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; translate: 0 -8px; transition: max-height .4s var(--ease), margin-top .4s var(--ease), opacity .3s, translate .4s var(--ease); }
+.locmap.is-open .locmap__actions { max-height: 120px; margin-top: 16px; opacity: 1; translate: 0 0; transition-delay: .25s; }
+.locmap__btn { min-height: 46px; padding: 0 18px; font-size: 14px; border-color: var(--white); color: var(--white); background: transparent; }
+.locmap__btn:hover { background: var(--white); color: var(--red); }
+.locmap__btn--main { background: var(--white); color: var(--red); }
+.locmap__btn--main:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.locmap__hint { position: absolute; left: calc(var(--cw) / 2); top: calc(var(--ch) + 10px); translate: -50% 4px; white-space: nowrap; font-size: 11.5px; opacity: 0; transition: opacity .2s, translate .2s; pointer-events: none; }
+.locmap:not(.is-open):hover .locmap__hint { opacity: .85; translate: -50% 0; }
+
+/* карточка проекта клиента (окно поверх страницы) */
+html:has(.case[open]) { overflow: hidden; }
+.case { width: min(980px, calc(100% - 32px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+.case::backdrop { background: rgba(18,20,24,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.case[open] { animation: caseFade .3s ease; }
+.case[open] .case__box { animation: caseIn .5s var(--ease); }
+@keyframes caseFade { from { opacity: 0; } }
+@keyframes caseIn { from { opacity: 0; translate: 0 26px; scale: .97; } }
+.case__box { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); max-height: calc(100dvh - 48px); border-radius: 26px; overflow: hidden; background: var(--white); box-shadow: 0 40px 90px -30px rgba(0,0,0,.55); }
+.case__close {
+  position: absolute; z-index: 2; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; border: 0; background: var(--mist); color: var(--ink); cursor: pointer;
+  transition: background .2s, color .2s, rotate .3s var(--ease);
+}
+.case__close:hover { background: var(--red); color: var(--white); rotate: 90deg; }
+.case__close svg { width: 18px; height: 18px; }
+.case__side { display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; background: var(--red); color: var(--white); }
+.case__logo { display: grid; place-items: center; height: 108px; padding: 18px; border-radius: 16px; background: var(--white); }
+.case__logo img { width: 100%; max-width: 150px; height: auto; }
+.case__client { margin-top: 8px; font: 600 26px/1.1 var(--font-display); }
+.case__meta { font-size: 14px; line-height: 1.45; opacity: .88; }
+.case__nav { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
+.case__nav button {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: var(--white); transition: background .2s, color .2s, border-color .2s;
+}
+.case__nav button:hover { background: var(--white); color: var(--red); border-color: var(--white); }
+.case__nav svg { width: 18px; height: 18px; }
+.case__count { min-width: 44px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.case__main { padding: 40px 44px 40px; overflow-y: auto; overscroll-behavior: contain; }
+.case__main.is-swap > * { animation: caseSwap .45s var(--ease) both; }
+.case__main.is-swap > :nth-child(2) { animation-delay: .04s; }
+.case__main.is-swap > :nth-child(3) { animation-delay: .08s; }
+.case__main.is-swap > :nth-child(4) { animation-delay: .12s; }
+.case__main.is-swap > :nth-child(n+5) { animation-delay: .16s; }
+@keyframes caseSwap { from { opacity: 0; translate: 14px 0; } }
+.case__title { margin-top: 14px; padding-right: 48px; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.08; }
+.case__task { margin-top: 12px; font-size: 17px; color: var(--steel); }
+.case__works { display: grid; gap: 12px; margin-top: 24px; }
+.case__works li { position: relative; padding-left: 34px; font-weight: 500; }
+.case__works li::before {
+  content: ""; position: absolute; left: 0; top: .05em; width: 22px; height: 22px; border-radius: 50%; background: var(--red-soft);
+}
+.case__works li::after {
+  content: ""; position: absolute; left: 7.5px; top: calc(.05em + 5px); width: 6px; height: 10px;
+  border: solid var(--red); border-width: 0 2px 2px 0; rotate: 45deg;
+}
+.case__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.case__nums li { padding: 16px 16px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); }
+.case__nums b { display: block; font: 700 clamp(22px, 2.2vw, 30px)/1 var(--font-display); color: var(--red); letter-spacing: -.01em; }
+.case__nums span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.3; color: var(--steel); }
+.case__cta { margin-top: 30px; }
+
 .form {
   background: var(--white); color: var(--ink);
   padding: clamp(24px, 3vw, 38px); border-radius: var(--radius);
@@ -697,6 +835,7 @@ ul, ol { padding: 0; list-style: none; }
   .stats li:nth-child(even) { background: none; }
   .stats li:nth-child(2), .stats li:nth-child(3) { background: #E9EBEE; }
   .clients { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .clients__head { max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
   .clients__list { width: 100%; }
 
   .about__grid { grid-template-columns: 1fr; }
@@ -754,7 +893,25 @@ ul, ol { padding: 0; list-style: none; }
   .coords__num { font-size: 12px; }
 
   .clients__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .clients__list li { height: 60px; padding: 10px; }
+  .client { height: 64px; padding: 10px; }
+  .client__more { height: 22px; font-size: 10.5px; }
+  .client__more svg { display: none; }
+  .case { width: 100%; margin: auto 0 0; }
+  .case__box { grid-template-columns: minmax(0, 1fr); max-height: 92dvh; overflow-y: auto; border-radius: 24px 24px 0 0; }
+  .case[open] .case__box { animation-name: caseUp; }
+  @keyframes caseUp { from { translate: 0 100%; } }
+  .case__side { display: grid; grid-template-columns: 96px 1fr; grid-template-rows: auto auto; gap: 4px 16px; align-items: center; padding: 20px 64px 20px 20px; }
+  .case__logo { grid-row: 1 / 3; height: 72px; padding: 10px; border-radius: 12px; }
+  .case__client { margin-top: 0; font-size: 20px; align-self: end; }
+  .case__meta { font-size: 13px; align-self: start; }
+  .case__nav { display: none; }
+  .case__close { top: 16px; right: 14px; background: rgba(255,255,255,.2); color: var(--white); }
+  .case__main { padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px)); overflow: visible; }
+  .case__title { padding-right: 0; }
+  .case__nums { gap: 8px; }
+  .case__nums li { padding: 12px 10px; }
+  .case__nums span { font-size: 12px; }
+  .case__cta { width: 100%; }
   .facts, .eq-grid { grid-template-columns: 1fr; }
   .svc__body { padding-inline: 20px; }
   .step { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; padding: 22px 18px 22px 24px; }
