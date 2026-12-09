@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -91,26 +91,18 @@
           <p class="hero__where"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.6 4.6 0 0 0-4.6 4.6C3.4 9.6 8 14.5 8 14.5s4.6-4.9 4.6-8.4A4.6 4.6 0 0 0 8 1.5Zm0 6.3a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="currentColor"/></svg><span data-i18n="hero.tag">Ташкент · весь Узбекистан</span></p>
         </div>
 
-        <!-- 3D-разрез грунта перед огромными буквами -->
+        <!-- Парящий остров с буровой (только на компьютере; на телефоне блок скрыт).
+             Видео не играет само: при наведении курсора бур идёт вниз, при уходе — возвращается (script.js → initDrill).
+             Файл выбирает скрипт: data-src — для мыши, data-src-sm — для планшета. Без JS виден постер. -->
         <div class="scene" aria-hidden="true">
-          <span class="scene__word">DATUM</span>
-          <img class="scene__img" src="assets/3d/ground-cut.png" alt="" width="1400" height="1400" fetchpriority="high">
+          <video class="scene__img scene__video" poster="assets/3d/drill-start.jpg?v=2" width="1080" height="1080"
+                 data-src="assets/3d/drill-1080.mp4?v=2" data-src-sm="assets/3d/drill-720.mp4?v=2"
+                 muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
 
           <div class="chip chip--title">
             <span class="chip__sq"><svg viewBox="0 0 16 16"><path d="M8 1 14.5 4.7v6.6L8 15 1.5 11.3V4.7Z M8 1v7.3m0 0 6.5-3.6M8 8.3 1.5 4.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
             <span data-i18n="hero.view">Разрез грунта · 3D</span>
           </div>
-
-          <div class="tag tag--left" style="--x:12%; --y:42%; --d:.9"><i class="tag__dot"></i><span class="tag__card"><b>01</b><span data-i18n="hero.l1">Суглинок</span></span></div>
-          <div class="tag tag--right" style="--x:88%; --y:51.5%; --d:1.2"><i class="tag__dot"></i><span class="tag__card"><b>02</b><span data-i18n="hero.l2">Песок</span></span></div>
-          <div class="tag tag--left" style="--x:12%; --y:61%; --d:1.5"><i class="tag__dot"></i><span class="tag__card"><b>03</b><span data-i18n="hero.l3">Глина</span></span></div>
-          <div class="tag tag--right" style="--x:88%; --y:71.5%; --d:1.8"><i class="tag__dot"></i><span class="tag__card"><b>04</b><span data-i18n="hero.l4">Гравий</span></span></div>
-          <div class="tag tag--right tag--accent" style="--x:53.5%; --y:36%; --d:.6"><i class="tag__dot"></i><span class="tag__card"><span data-i18n="hero.bore">Скважина</span></span></div>
-
-          <p class="coords">
-            <span class="coords__pin"></span>
-            <span><span class="coords__city" data-i18n="hero.office">Офис в Ташкенте</span><span class="coords__num">41°12′09″ N · 69°14′14″ E</span></span>
-          </p>
         </div>
       </div>
 
@@ -128,7 +120,6 @@
       <div class="wrap clients" id="clients">
         <div class="clients__head">
           <p class="clients__title" data-i18n="clients.title">Нам доверяют</p>
-          <p class="clients__hint" data-i18n="clients.hint">Нажмите на логотип — покажем, что сделали</p>
         </div>
         <ul class="clients__list">
           <li><button class="client" type="button" data-case="0" aria-haspopup="dialog"><img src="assets/clients/logo-1.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"><span class="client__more" aria-hidden="true"><span data-i18n="clients.more">Смотреть проект</span><svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
@@ -159,7 +150,6 @@
             <span class="chip__sq"><svg viewBox="0 0 16 16"><path d="M1.5 12.5 6 6l3 4 2-2.5 3.5 5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="11.5" cy="4" r="1.3" fill="currentColor"/></svg></span>
             <span data-i18n="about.view">Рельеф участка · 3D</span>
           </p>
-          <p class="terrain__hint"><i></i><span data-i18n="about.hint">Наведите курсор на рельеф</span></p>
           <p class="terrain__probe"></p>
         </div>
       </div>
@@ -586,7 +576,7 @@
   </footer>
 
   <script src="texts.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=9"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script src="terrain.js?v=4"></script>
 </body>

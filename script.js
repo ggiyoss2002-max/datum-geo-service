@@ -325,6 +325,77 @@ function initScene() {
   });
 }
 
+/* ---------- Бурение на первом экране ----------
+   Видео не проигрывается, а «прокручивается» скриптом: бур идёт за курсором по вертикали —
+   курсор ниже, бур глубже; курсор выше или ушёл с картинки — бур поднимается. На планшете бур опускается один раз, когда остров
+   показался на экране, а касание запускает его снова. На телефоне блок скрыт (styles.css),
+   и видео не загружается вовсе. */
+function initDrill() {
+  const scene = document.querySelector(".scene");
+  const v = scene?.querySelector(".scene__video");
+  if (!v || getComputedStyle(scene).display === "none") return;
+
+  // без анимаций — сразу финальный кадр со скважиной
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.poster = "assets/3d/drill-end.jpg?v=2";
+    return;
+  }
+
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  v.muted = true;
+  v.preload = "auto";
+  v.src = mouse && !navigator.connection?.saveData ? v.dataset.src : v.dataset.srcSm;
+
+  let dur = 5.04;
+  v.addEventListener("loadedmetadata", () => { dur = v.duration || dur; });
+
+  // Где кончик бура в кадре (доля высоты кадра сверху) на каждой секунде видео — замерено по кадрам.
+  // По этой таблице курсор «ведёт» кончик бура: выше поверхности земли — бур убран, ниже — бур
+  // доходит до высоты курсора, а у дна острова заходит полностью.
+  const TIP = [[0, 0.46], [1, 0.50], [1.5, 0.51], [2, 0.546], [2.5, 0.597], [3, 0.648],
+               [3.5, 0.699], [4, 0.755], [4.5, 0.806], [5.04, 0.824]];
+  const timeForY = (f) => {
+    if (f <= TIP[0][1]) return 0;
+    for (let i = 1; i < TIP.length; i++) {
+      const [t0, y0] = TIP[i - 1], [t1, y1] = TIP[i];
+      if (f <= y1) return t0 + ((f - y0) / (y1 - y0)) * (t1 - t0);
+    }
+    return dur;                          // ниже последней точки — бур до конца
+  };
+
+  // t — показанная секунда, target — куда идём. Плавно догоняем: на мыши быстро, на планшете медленно.
+  let t = 0, target = 0, raf = 0, last = 0, rate = 9;
+  const step = (now) => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+    last = now;
+    t += (target - t) * (1 - Math.exp(-rate * dt));
+    if (Math.abs(target - t) < 0.005) t = target;
+    const want = Math.min(t, dur - 0.02);
+    if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - want) > 0.01) v.currentTime = want;
+    if (t !== target || v.seeking || Math.abs(v.currentTime - want) > 0.01) raf = requestAnimationFrame(step);
+    else { raf = 0; last = 0; }
+  };
+  const go = (to) => { target = to; if (!raf) raf = requestAnimationFrame(step); };
+
+  if (mouse) {
+    // работает только над картинкой: блок .scene; координата считается по кадру видео
+    scene.classList.add("is-interactive");
+    scene.addEventListener("pointermove", (e) => {
+      const r = v.getBoundingClientRect();
+      go(timeForY((e.clientY - r.top) / r.height));
+    });
+    scene.addEventListener("pointerleave", () => go(0));
+    return;
+  }
+
+  // планшет: бур медленно опускается один раз, когда остров показался; касание — вверх/вниз
+  rate = 1.4;
+  new IntersectionObserver((entries, io) => {
+    if (entries[0].isIntersecting) { go(dur); io.disconnect(); }
+  }, { threshold: 0.6 }).observe(scene);
+  scene.addEventListener("click", () => go(target ? 0 : dur));
+}
+
 /* ---------- Проекты клиентов: клик по логотипу открывает карточку ----------
    Тексты — в texts.js («cases»), логотип берётся из самой кнопки. */
 function initCases() {
@@ -387,6 +458,7 @@ applyLang(LANG);
 initForm();
 initReveal();
 initScene();
+initDrill();
 initSpy();
 initCount();
 initScrollFx();
