@@ -118,21 +118,32 @@ async function start() {
   const colors = new Float32Array(pos.count * 3);
   const mask = new Float32Array(pos.count);
   const white = new THREE.Color(0xf4f4f6), red = new THREE.Color(0xfe0028), deep = new THREE.Color(0x9a001a), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) mask[i] = blob(pos.getX(i), pos.getZ(i)) > 0 ? 1 : 0;
+  // убираем треугольники целиком снаружи «острова» — иначе они отбрасывают прямоугольную тень
+  const idx = geo.index.array, keep = [], onEdge = new Uint8Array(pos.count);
+  for (let i = 0; i < idx.length; i += 3) {
+    if (mask[idx[i]] + mask[idx[i + 1]] + mask[idx[i + 2]] > 0) {
+      keep.push(idx[i], idx[i + 1], idx[i + 2]);
+      for (let k = 0; k < 3; k++) if (!mask[idx[i + k]]) onEdge[idx[i + k]] = 1;
+    }
+  }
+  geo.setIndex(keep);
+  // наружные точки краевых треугольников ставим ровно на контур «острова»:
+  // иначе край повторяет квадратную сетку и выглядит зубчатым
   for (let i = 0; i < pos.count; i++) {
+    if (!onEdge[i]) continue;
     const x = pos.getX(i), z = pos.getZ(i);
-    const y = heightAt(x, z);
+    const k = 1 / (1 - blob(x, z));   // blob = 1 - r/edge, значит граница при r * k
+    pos.setX(i, x * k * 0.999); pos.setZ(i, z * k * 0.999);
+    mask[i] = 1;
+  }
+  for (let i = 0; i < pos.count; i++) {
+    const y = heightAt(pos.getX(i), pos.getZ(i));
     pos.setY(i, y);
-    mask[i] = blob(x, z) > 0 ? 1 : 0;
     const t = Math.max(0, y) / 1.8;
     c.copy(white).lerp(red, smooth(0.03, 0.2, t)).lerp(deep, smooth(0.32, 0.95, t) * 0.85);
     colors.set([c.r, c.g, c.b], i * 3);
   }
-  // убираем треугольники целиком снаружи «острова» — иначе они отбрасывают прямоугольную тень
-  const idx = geo.index.array, keep = [];
-  for (let i = 0; i < idx.length; i += 3) {
-    if (mask[idx[i]] + mask[idx[i + 1]] + mask[idx[i + 2]] > 0) keep.push(idx[i], idx[i + 1], idx[i + 2]);
-  }
-  geo.setIndex(keep);
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   geo.setAttribute("aMask", new THREE.BufferAttribute(mask, 1));
   geo.computeVertexNormals();
