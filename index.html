@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DATUM Geo Service — инженерные изыскания в Ташкенте и по Узбекистану</title>
+  <meta name="description" content="Геодезия, геология и лабораторные испытания грунтов для строительства. Свой автопарк, две буровые установки и лаборатория. Офис в Ташкенте.">
+  <meta name="theme-color" content="#FE0028">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
+
+  <!-- ============ 1. ШАПКА: плавающая «таблетка», активный пункт подсвечивается красной вкладкой ============ -->
+  <header class="header" id="top">
+    <div class="wrap">
+      <div class="header__row">
+        <a class="brand" href="#top" aria-label="DATUM Geo Service">
+          <img class="brand__mark" src="assets/logo-mark.png" alt="DATUM" width="976" height="218">
+        </a>
+
+        <nav class="nav" aria-label="Меню" data-i18n-attr="aria-label:a11y.menu">
+          <span class="nav__pill" aria-hidden="true"></span>
+          <a href="#services" data-i18n="nav.services">Услуги</a>
+          <a href="#process" data-i18n="nav.process">Как работаем</a>
+          <a href="#equipment" data-i18n="nav.equipment">Техника</a>
+          <a href="#faq" data-i18n="label.faq">Вопросы</a>
+          <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+        </nav>
+
+        <div class="header__tools">
+          <div class="lang" role="group" aria-label="Язык" data-i18n-attr="aria-label:a11y.lang">
+            <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+          </div>
+          <a class="header__phone" data-phone href="tel:+998980110001">+998 98 011 00 01</a>
+          <a class="btn btn--red header__cta" href="#contacts"><span data-i18n="cta.request">Оставить заявку</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Нижняя панель на телефоне (как таб-бар в приложениях) -->
+  <nav class="tabbar" aria-label="Меню" data-i18n-attr="aria-label:a11y.menu">
+    <a class="tabbar__call" data-phone-link href="tel:+998980110001" aria-label="Позвонить" data-i18n-attr="aria-label:tab.call">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2.1-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#services">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5Z M3 12.5l9 5 9-5 M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span data-i18n="nav.services">Услуги</span>
+    </a>
+    <a href="#process">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span data-i18n="nav.short.process">Этапы</span>
+    </a>
+    <a href="#equipment">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11Z M13.5 9.5h4l3.5 3.8v3.2h-7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span data-i18n="nav.equipment">Техника</span>
+    </a>
+    <a href="#contacts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span data-i18n="nav.contacts">Контакты</span>
+    </a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============ 2. ПЕРВЫЙ ЭКРАН: красная боковая полоса, огромное «DATUM» за 3D-разрезом, полоса цифр ============ -->
+    <section class="hero">
+      <div class="hero__band" aria-hidden="true"><img src="assets/logo-white.png" alt="" width="891" height="146"></div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Геодезия · Геология · Лаборатория</p>
+          <h1 class="hero__title">
+            <span class="hero__t1" data-i18n="hero.t1">Инженерные изыскания</span>
+            <span class="hero__t2" data-i18n="hero.t2">для строительства</span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">Геодезия, геология и лабораторные испытания грунтов. Выезжаем на объекты по всему Узбекистану на своей технике.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--red btn--lg" href="#contacts"><span data-i18n="cta.request">Оставить заявку</span><svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--line btn--lg" href="#services"><span data-i18n="hero.more">Подробнее об услугах</span></a>
+          </div>
+
+          <p class="hero__where"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.6 4.6 0 0 0-4.6 4.6C3.4 9.6 8 14.5 8 14.5s4.6-4.9 4.6-8.4A4.6 4.6 0 0 0 8 1.5Zm0 6.3a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="currentColor"/></svg><span data-i18n="hero.tag">Ташкент · весь Узбекистан</span></p>
+        </div>
+
+        <!-- 3D-разрез грунта перед огромными буквами -->
+        <div class="scene" aria-hidden="true">
+          <span class="scene__word">DATUM</span>
+          <img class="scene__img" src="assets/3d/ground-cut.png" alt="" width="1400" height="1400" fetchpriority="high">
+
+          <div class="chip chip--title">
+            <span class="chip__sq"><svg viewBox="0 0 16 16"><path d="M8 1 14.5 4.7v6.6L8 15 1.5 11.3V4.7Z M8 1v7.3m0 0 6.5-3.6M8 8.3 1.5 4.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <span data-i18n="hero.view">Разрез грунта · 3D</span>
+          </div>
+
+          <div class="tag tag--left" style="--x:12%; --y:42%; --d:.9"><i class="tag__dot"></i><span class="tag__card"><b>01</b><span data-i18n="hero.l1">Суглинок</span></span></div>
+          <div class="tag tag--right" style="--x:88%; --y:51.5%; --d:1.2"><i class="tag__dot"></i><span class="tag__card"><b>02</b><span data-i18n="hero.l2">Песок</span></span></div>
+          <div class="tag tag--left" style="--x:12%; --y:61%; --d:1.5"><i class="tag__dot"></i><span class="tag__card"><b>03</b><span data-i18n="hero.l3">Глина</span></span></div>
+          <div class="tag tag--right" style="--x:88%; --y:71.5%; --d:1.8"><i class="tag__dot"></i><span class="tag__card"><b>04</b><span data-i18n="hero.l4">Гравий</span></span></div>
+          <div class="tag tag--right tag--accent" style="--x:53.5%; --y:36%; --d:.6"><i class="tag__dot"></i><span class="tag__card"><span data-i18n="hero.bore">Скважина</span></span></div>
+
+          <p class="coords">
+            <span class="coords__pin"></span>
+            <span><span class="coords__city" data-i18n="hero.office">Офис в Ташкенте</span><span class="coords__num">41°17′58″ N · 69°14′24″ E</span></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- полоса цифр (как характеристики в презентации Porsche) -->
+      <div class="hero__stats">
+        <ul class="wrap stats">
+          <li><b class="stats__num" data-count="3">3</b><span class="stats__text" data-i18n="hero.s1">направления изысканий</span></li>
+          <li><b class="stats__num" data-count="2">2</b><span class="stats__text" data-i18n="hero.s2">буровые установки</span></li>
+          <li><b class="stats__num" data-count="1">1</b><span class="stats__text" data-i18n="hero.s3">своя лаборатория грунтов</span></li>
+          <li><b class="stats__num" data-i18n="geo.termN">от 3</b><span class="stats__text" data-i18n="hero.s4">рабочих дней — срок геодезии</span></li>
+        </ul>
+      </div>
+
+      <!-- ============ КЛИЕНТЫ (логотипы-заглушки, заменить на настоящие в assets/clients) ============ -->
+      <div class="wrap clients" id="clients">
+        <p class="clients__title" data-i18n="clients.title">Нам доверяют</p>
+        <ul class="clients__list">
+          <li><img src="assets/clients/logo-1.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
+          <li><img src="assets/clients/logo-2.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
+          <li><img src="assets/clients/logo-3.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
+          <li><img src="assets/clients/logo-4.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
+          <li><img src="assets/clients/logo-5.svg" alt="Логотип клиента" data-i18n-attr="alt:clients.alt" width="160" height="48"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 3. О КОМПАНИИ (01) ============ -->
+    <section class="section about" id="about">
+      <span class="mark" aria-hidden="true">DATUM</span>
+      <div class="wrap about__grid">
+        <div class="about__main" data-reveal>
+          <span class="num" aria-hidden="true">01</span>
+          <p class="eyebrow" data-i18n="label.about">О компании</p>
+          <p class="about__text" data-i18n="about.text">DATUM Geo Service — инженерная компания из Ташкента. Перед проектированием и строительством мы снимаем рельеф участка, бурим скважины и испытываем грунты в собственной лаборатории. Все данные собирает одна команда, поэтому они сходятся между собой.</p>
+          <a class="btn btn--red" href="#services"><span data-i18n="about.button">Смотреть услуги</span><svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <!-- Живой 3D-рельеф (terrain.js). Картинка видна, пока он не загрузился -->
+        <div class="about__visual terrain" aria-hidden="true" data-reveal>
+          <img class="terrain__fallback" src="assets/3d/terrain.jpg" alt="" width="1800" height="1018" loading="lazy">
+          <canvas class="terrain__canvas"></canvas>
+          <div class="terrain__labels"></div>
+          <p class="chip terrain__title">
+            <span class="chip__sq"><svg viewBox="0 0 16 16"><path d="M1.5 12.5 6 6l3 4 2-2.5 3.5 5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="11.5" cy="4" r="1.3" fill="currentColor"/></svg></span>
+            <span data-i18n="about.view">Рельеф участка · 3D</span>
+          </p>
+          <p class="terrain__hint"><i></i><span data-i18n="about.hint">Наведите курсор на рельеф</span></p>
+          <p class="terrain__probe"></p>
+        </div>
+      </div>
+      <!-- факты: белые карточки с красной кромкой слева -->
+      <div class="wrap">
+        <ul class="facts">
+          <li class="fact" data-reveal>
+            <span class="fact__ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 8h16v12.5h-16Z M18.5 12h5.3c.6 0 1.1.3 1.4.8l3 4.4c.2.3.3.7.3 1.1v2.2h-10Z M1.5 20.5h28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="22.5" r="3" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="23.5" cy="22.5" r="3" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <p data-i18n="about.f1">Свой автопарк: выезжаем на объект без посредников</p>
+          </li>
+          <li class="fact" data-reveal>
+            <span class="fact__ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.8 5.5h6.4L22 22H10Z M11.5 2.5h9v3.5h-9Z M5 22h22v3.6H5Z M16 25.6v3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.2 11h7.6M11.2 16.5h9.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg></span>
+            <p data-i18n="about.f2">Две буровые установки: большая и средняя</p>
+          </li>
+          <li class="fact" data-reveal>
+            <span class="fact__ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13.5 3.5v8.2L6.7 24A2.6 2.6 0 0 0 9 28h14a2.6 2.6 0 0 0 2.3-4l-6.8-12.3V3.5M12 3.5h8M9.7 18.5h12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+            <p data-i18n="about.f3">Собственная лаборатория грунтов</p>
+          </li>
+          <li class="fact" data-reveal>
+            <span class="fact__ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9.5l7.5-2.7 11 3 7.5-2.7v17.6l-7.5 2.7-11-3L3 27.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 5.5a4.6 4.6 0 0 0-4.6 4.6c0 3.5 4.6 8.2 4.6 8.2s4.6-4.7 4.6-8.2A4.6 4.6 0 0 0 16 5.5Z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <p data-i18n="about.f4">Офис в Ташкенте, работаем по всему Узбекистану</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. УСЛУГИ (02) ============ -->
+    <section class="section section--tint services" id="services">
+      <span class="mark" aria-hidden="true" data-i18n="nav.services">Услуги</span>
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <div class="head__main">
+            <span class="num" aria-hidden="true">02</span>
+            <div>
+              <p class="eyebrow" data-i18n="nav.services">Услуги</p>
+              <h2 class="head__title" data-i18n="services.title">Три направления изысканий</h2>
+            </div>
+          </div>
+          <p class="head__lead" data-i18n="services.lead">Закажите одно направление или весь комплекс. Срок считаем с момента подписания договора.</p>
+        </div>
+
+        <div class="svc-grid">
+          <article class="svc" data-reveal>
+            <div class="svc__media"><img src="assets/3d/station.jpg" alt="" width="900" height="900" loading="lazy"><span class="svc__idx">01</span></div>
+            <div class="svc__body">
+              <i class="rod" aria-hidden="true"></i>
+              <h3 class="svc__title" data-i18n="geo.title">Геодезия</h3>
+              <p class="svc__desc" data-i18n="geo.desc">Съёмка участка и вынос проекта в натуру</p>
+              <p class="svc__term"><b data-i18n="geo.termN">от 3</b><span data-i18n="svc.days">рабочих дней</span></p>
+              <ul class="svc__list">
+                <li data-i18n="geo.1">Топографическая съёмка М 1:500–1:2000</li>
+                <li data-i18n="geo.2">Вынос границ участка и осей здания в натуру</li>
+                <li data-i18n="geo.3">Исполнительная съёмка</li>
+                <li data-i18n="geo.4">Съёмка подземных коммуникаций</li>
+                <li data-i18n="geo.5">Подсчёт объёмов земляных работ</li>
+                <li data-i18n="geo.6">Мониторинг осадок и деформаций</li>
+              </ul>
+              <dl class="svc__meta"><dt data-i18n="svc.result">Вы получаете</dt><dd data-i18n="geo.result">Топографический план в DWG и PDF</dd></dl>
+              <div class="svc__foot">
+                <p class="svc__note" data-i18n="svc.note">Точный срок фиксируем в договоре</p>
+                <a class="round-btn" href="#contacts" data-service="Геодезия" aria-label="Оставить заявку" data-i18n-attr="aria-label:cta.request"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="svc" data-reveal>
+            <div class="svc__media"><img src="assets/3d/core.jpg" alt="" width="900" height="900" loading="lazy"><span class="svc__idx">02</span></div>
+            <div class="svc__body">
+              <i class="rod" aria-hidden="true"></i>
+              <h3 class="svc__title" data-i18n="geol.title">Геология</h3>
+              <p class="svc__desc" data-i18n="geol.desc">Бурение скважин, пробы и оценка грунтов</p>
+              <p class="svc__term"><b data-i18n="geol.termN">от 10</b><span data-i18n="svc.days">рабочих дней</span></p>
+              <p class="svc__perk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="svc.badge">Свои буровые установки</span></p>
+              <ul class="svc__list">
+                <li data-i18n="geol.1">Бурение инженерно-геологических скважин</li>
+                <li data-i18n="geol.2">Отбор проб грунта и подземных вод</li>
+                <li data-i18n="geol.3">Статическое и динамическое зондирование</li>
+                <li data-i18n="geol.4">Гидрогеологические наблюдения</li>
+                <li data-i18n="geol.5">Оценка просадочности и опасных процессов</li>
+              </ul>
+              <dl class="svc__meta"><dt data-i18n="svc.result">Вы получаете</dt><dd data-i18n="geol.result">Технический отчёт об инженерно-геологических изысканиях</dd></dl>
+              <div class="svc__foot">
+                <p class="svc__note" data-i18n="svc.note">Точный срок фиксируем в договоре</p>
+                <a class="round-btn" href="#contacts" data-service="Геология" aria-label="Оставить заявку" data-i18n-attr="aria-label:cta.request"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="svc" data-reveal>
+            <div class="svc__media"><img src="assets/3d/sieves.jpg" alt="" width="900" height="900" loading="lazy"><span class="svc__idx">03</span></div>
+            <div class="svc__body">
+              <i class="rod" aria-hidden="true"></i>
+              <h3 class="svc__title" data-i18n="lab.title">Лаборатория</h3>
+              <p class="svc__desc" data-i18n="lab.desc">Испытания грунтов и воды в своей лаборатории</p>
+              <p class="svc__term"><b data-i18n="lab.termN">от 5</b><span data-i18n="svc.days">рабочих дней</span></p>
+              <ul class="svc__list">
+                <li data-i18n="lab.1">Физические свойства: влажность, плотность, гранулометрия</li>
+                <li data-i18n="lab.2">Механические свойства: сдвиг и компрессия</li>
+                <li data-i18n="lab.3">Просадочность и набухание</li>
+                <li data-i18n="lab.4">Химический анализ воды и водных вытяжек</li>
+                <li data-i18n="lab.5">Агрессивность грунтов к бетону и арматуре</li>
+              </ul>
+              <dl class="svc__meta"><dt data-i18n="svc.result">Вы получаете</dt><dd data-i18n="lab.result">Протоколы лабораторных испытаний</dd></dl>
+              <div class="svc__foot">
+                <p class="svc__note" data-i18n="svc.note">Точный срок фиксируем в договоре</p>
+                <a class="round-btn" href="#contacts" data-service="Лаборатория" aria-label="Оставить заявку" data-i18n-attr="aria-label:cta.request"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. КАК МЫ РАБОТАЕМ (03): полоса этапов, красная линия заполняется при прокрутке ============ -->
+    <section class="section process" id="process">
+      <span class="mark" aria-hidden="true" data-i18n="nav.short.process">Этапы</span>
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <div class="head__main">
+            <span class="num" aria-hidden="true">03</span>
+            <div>
+              <p class="eyebrow" data-i18n="nav.process">Как работаем</p>
+              <h2 class="head__title" data-i18n="process.title">Как мы работаем</h2>
+            </div>
+          </div>
+          <p class="head__lead" data-i18n="process.lead">Пять шагов от звонка до готового отчёта.</p>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">01</span>
+            <span class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3 class="step__title" data-i18n="step1.title">Заявка</h3>
+            <p class="step__text" data-i18n="step1.text">Звоните или оставляете заявку на сайте. Уточняем адрес, площадь и задачу.</p>
+            <p class="step__time" data-i18n="step1.time">в день обращения</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">02</span>
+            <span class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3 class="step__title" data-i18n="step2.title">Предложение и договор</h3>
+            <p class="step__text" data-i18n="step2.text">Считаем стоимость и сроки, подписываем договор.</p>
+            <p class="step__time" data-i18n="step2.time">1 рабочий день</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">03</span>
+            <span class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3 class="step__title" data-i18n="step3.title">Полевые работы</h3>
+            <p class="step__text" data-i18n="step3.text">Выезжаем на своей технике: съёмка, бурение, отбор проб.</p>
+            <p class="step__time" data-i18n="step3.time">от 1 дня</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">04</span>
+            <span class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3 class="step__title" data-i18n="step4.title">Лаборатория и обработка</h3>
+            <p class="step__text" data-i18n="step4.text">Испытываем пробы, обрабатываем измерения, готовим чертежи.</p>
+            <p class="step__time" data-i18n="step4.time">от 2 дней</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">05</span>
+            <span class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3 class="step__title" data-i18n="step5.title">Отчёт</h3>
+            <p class="step__text" data-i18n="step5.text">Передаём отчёт в PDF и DWG и бумажный экземпляр с печатью.</p>
+            <p class="step__time" data-i18n="step5.time">в срок по договору</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 6. ТЕХНИКА И ЛАБОРАТОРИЯ (04): фото с красным диагональным клином ============ -->
+    <section class="section section--tint equipment" id="equipment">
+      <span class="mark" aria-hidden="true" data-i18n="nav.equipment">Техника</span>
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <div class="head__main">
+            <span class="num" aria-hidden="true">04</span>
+            <div>
+              <p class="eyebrow" data-i18n="nav.equipment">Техника</p>
+              <h2 class="head__title" data-i18n="eq.title">Своя техника и лаборатория</h2>
+            </div>
+          </div>
+          <p class="head__lead" data-i18n="eq.lead">Не арендуем технику и не ждём подрядчиков, поэтому выезжаем на объект в согласованный день.</p>
+        </div>
+
+        <figure class="fleet" data-reveal>
+          <img src="assets/fleet-rigs.jpg" alt="Две буровые установки DATUM на грузовиках" data-i18n-attr="alt:eq.fleet.alt" width="1800" height="900" loading="lazy">
+          <figcaption class="fleet__cap">
+            <img class="fleet__logo" src="assets/logo-white.png" alt="" width="891" height="146">
+            <strong data-i18n="eq.fleet.title">Буровые установки DATUM</strong>
+            <span data-i18n="eq.fleet.text">Большая и средняя, на своих грузовиках. Выезжаем по всему Узбекистану</span>
+          </figcaption>
+        </figure>
+
+        <!-- ИИ-фото, потом заменить на настоящие (assets/equipment/…) -->
+        <div class="eq-grid">
+          <article class="eq" data-reveal>
+            <div class="eq__media"><img class="eq__photo" src="assets/equipment/rig-big.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Большая буровая установка" data-i18n-attr="alt:eq.rig1.title"></div>
+            <i class="rod" aria-hidden="true"></i>
+            <h3 class="eq__title" data-i18n="eq.rig1.title">Большая буровая установка</h3>
+            <p class="eq__text" data-i18n="eq.rig1.text">На базе грузовика, для глубоких скважин на крупных объектах</p>
+          </article>
+          <article class="eq" data-reveal>
+            <div class="eq__media"><img class="eq__photo" src="assets/equipment/rig-medium.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Средняя буровая установка" data-i18n-attr="alt:eq.rig2.title"></div>
+            <i class="rod" aria-hidden="true"></i>
+            <h3 class="eq__title" data-i18n="eq.rig2.title">Средняя буровая установка</h3>
+            <p class="eq__text" data-i18n="eq.rig2.text">Для участков в городе и с ограниченным подъездом</p>
+          </article>
+          <article class="eq" data-reveal>
+            <div class="eq__media"><img class="eq__photo" src="assets/equipment/tools.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Геодезические приборы" data-i18n-attr="alt:eq.tools.title"></div>
+            <i class="rod" aria-hidden="true"></i>
+            <h3 class="eq__title" data-i18n="eq.tools.title">Геодезические приборы</h3>
+            <p class="eq__text" data-i18n="eq.tools.text">Приборы для топосъёмки, разбивки и мониторинга</p>
+          </article>
+          <article class="eq" data-reveal>
+            <div class="eq__media"><img class="eq__photo" src="assets/equipment/lab.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Лаборатория грунтов" data-i18n-attr="alt:eq.lab.title"></div>
+            <i class="rod" aria-hidden="true"></i>
+            <h3 class="eq__title" data-i18n="eq.lab.title">Лаборатория грунтов</h3>
+            <p class="eq__text" data-i18n="eq.lab.text">Испытываем пробы сами, без передачи сторонним лабораториям</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. ДОКУМЕНТЫ (05, заглушки) ============ -->
+    <section class="section docs" id="docs">
+      <span class="mark" aria-hidden="true" data-i18n="label.docs">Документы</span>
+      <div class="wrap docs__grid">
+        <div class="head head--stack" data-reveal>
+          <div class="head__main">
+            <span class="num" aria-hidden="true">05</span>
+            <div>
+              <p class="eyebrow" data-i18n="label.docs">Документы</p>
+              <h2 class="head__title" data-i18n="docs.title">Лицензии и документы</h2>
+            </div>
+          </div>
+          <p class="head__lead" data-i18n="docs.lead">Работаем официально. Копии документов отправим по запросу вместе с коммерческим предложением.</p>
+        </div>
+        <ul class="doc-list">
+          <li class="doc" data-reveal>
+            <div class="doc__sheet" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+            <p class="doc__title" data-i18n="doc1">Лицензия на инженерные изыскания</p>
+          </li>
+          <li class="doc" data-reveal>
+            <div class="doc__sheet" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+            <p class="doc__title" data-i18n="doc2">Аттестат лаборатории</p>
+          </li>
+          <li class="doc" data-reveal>
+            <div class="doc__sheet" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+            <p class="doc__title" data-i18n="doc3">Свидетельства о поверке приборов</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 8. ВОПРОСЫ И ОТВЕТЫ (06) ============ -->
+    <section class="section section--tint faq" id="faq">
+      <span class="mark" aria-hidden="true">FAQ</span>
+      <div class="wrap faq__grid">
+        <div class="head head--stack" data-reveal>
+          <div class="head__main">
+            <span class="num" aria-hidden="true">06</span>
+            <div>
+              <p class="eyebrow" data-i18n="label.faq">Вопросы</p>
+              <h2 class="head__title" data-i18n="faq.title">Частые вопросы</h2>
+            </div>
+          </div>
+          <p class="head__lead">
+            <span data-i18n="faq.lead">Не нашли ответ? Позвоните, инженер ответит сразу.</span><br>
+            <a class="faq__phone" data-phone href="tel:+998980110001">+998 98 011 00 01</a>
+          </p>
+        </div>
+        <div class="faq__list" data-reveal>
+          <details>
+            <summary data-i18n="faq.q1">Сколько стоят изыскания?</summary>
+            <p data-i18n="faq.a1">Цена зависит от площади участка, глубины и количества скважин и состава работ. Пришлите адрес и задачу, и мы подготовим коммерческое предложение за 1 рабочий день.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">Что нужно от заказчика?</summary>
+            <p data-i18n="faq.a2">Адрес или координаты участка и описание будущего объекта. Если есть техническое задание или генплан, пришлите их. Если задания нет, поможем его составить.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">Вы работаете в регионах?</summary>
+            <p data-i18n="faq.a3">Да. Выезжаем по всему Узбекистану на своём транспорте и со своими буровыми установками.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">Примет ли экспертиза ваш отчёт?</summary>
+            <p data-i18n="faq.a4">Отчёты оформляем по требованиям действующих строительных норм Узбекистана (ШНК), поэтому их принимают проектировщики и экспертиза.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q5">В каком виде вы передаёте результаты?</summary>
+            <p data-i18n="faq.a5">Электронно в PDF и DWG и на бумаге с печатью и подписями.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. ЗАЯВКА И КОНТАКТЫ: сплошной красный блок во всю ширину ============ -->
+    <section class="section contact" id="contacts">
+      <span class="mark mark--light" aria-hidden="true">DATUM</span>
+      <div class="wrap contact__grid">
+        <div class="contact__info" data-reveal>
+          <p class="eyebrow eyebrow--light" data-i18n="nav.contacts">Контакты</p>
+          <h2 class="contact__title" data-i18n="contact.title">Расскажите об объекте</h2>
+          <p class="contact__lead" data-i18n="contact.lead">Перезвоним в рабочее время и подготовим коммерческое предложение за 1 рабочий день.</p>
+          <dl class="contact__list">
+            <div><dt data-i18n="contact.phone">Телефон</dt><dd><a data-phone href="tel:+998980110001">+998 98 011 00 01</a></dd></div>
+            <div><dt data-i18n="contact.email">Почта</dt><dd><a data-email href="mailto:datumgeoservice@gmail.com">datumgeoservice@gmail.com</a></dd></div>
+            <div data-telegram-row hidden><dt>Telegram</dt><dd><a data-telegram href="#" target="_blank" rel="noopener">Telegram</a></dd></div>
+            <div><dt data-i18n="contact.office">Офис</dt><dd data-i18n="contact.address">Ташкент</dd></div>
+          </dl>
+        </div>
+
+        <form class="form" id="lead-form" novalidate data-reveal>
+          <label class="field">
+            <span class="field__label" data-i18n="form.name">Имя</span>
+            <input name="name" type="text" autocomplete="name" required>
+            <span class="field__err" data-i18n="form.err.name" hidden>Напишите, как к вам обращаться</span>
+          </label>
+          <label class="field">
+            <span class="field__label" data-i18n="form.phone">Телефон</span>
+            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" required>
+            <span class="field__err" data-i18n="form.err.phone" hidden>Укажите телефон, чтобы мы могли перезвонить</span>
+          </label>
+          <label class="field">
+            <span class="field__label" data-i18n="form.service">Что нужно</span>
+            <select name="service">
+              <option value="Геодезия" data-i18n="geo.title">Геодезия</option>
+              <option value="Геология" data-i18n="geol.title">Геология</option>
+              <option value="Лаборатория" data-i18n="lab.title">Лаборатория</option>
+              <option value="Комплекс работ" data-i18n="form.opt.all">Комплекс работ</option>
+              <option value="Нужна консультация" data-i18n="form.opt.help" selected>Пока не знаю, нужна консультация</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label" data-i18n="form.comment">Об объекте</span>
+            <textarea name="comment" rows="3" placeholder="Адрес, площадь участка, что планируете строить" data-i18n-attr="placeholder:form.comment.ph"></textarea>
+          </label>
+          <button class="btn btn--red btn--lg form__submit" type="submit" data-i18n="form.submit">Отправить заявку</button>
+          <p class="form__note" data-i18n="form.note">Нажимая кнопку, вы соглашаетесь на обработку контактных данных.</p>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. ПОДВАЛ ============ -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo-mark.png" alt="DATUM" width="976" height="218">
+        <p class="footer__tag" data-i18n="footer.tag">Инженерные изыскания для строительства</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню" data-i18n-attr="aria-label:a11y.menu">
+        <a href="#services" data-i18n="nav.services">Услуги</a>
+        <a href="#process" data-i18n="nav.process">Как работаем</a>
+        <a href="#equipment" data-i18n="nav.equipment">Техника</a>
+        <a href="#faq" data-i18n="label.faq">Вопросы</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+      </nav>
+      <div class="footer__contacts">
+        <a data-phone href="tel:+998980110001">+998 98 011 00 01</a>
+        <a data-email href="mailto:datumgeoservice@gmail.com">datumgeoservice@gmail.com</a>
+        <a data-telegram href="#" target="_blank" rel="noopener" hidden>Telegram</a>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <p>© <span data-year>2026</span> DATUM Geo Service</p>
+    </div>
+  </footer>
+
+  <script src="texts.js"></script>
+  <script src="script.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script src="terrain.js"></script>
+</body>
+</html>
