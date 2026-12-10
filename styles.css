@@ -244,18 +244,17 @@ ul, ol { padding: 0; list-style: none; }
   translate: calc(var(--mx) * -6px) calc(var(--my) * -6px);
   transition: translate .4s ease-out;
 }
-/* видео острова: фон у него почти белый, multiply убирает его на белой странице (слово DATUM просвечивает),
-   края плавно уходят в прозрачность, чтобы не было видно границы кадра */
-.scene__video {
-  filter: none; mix-blend-mode: multiply; background: transparent; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
-          mask-composite: intersect;
+/* остров — одна картинка с прозрачным фоном (assets/3d/island.webp): парит вверх-вниз и чуть наклоняется за курсором.
+   Двигаются только transform — это делает видеокарта, без перерисовки страницы */
+.scene__float { position: absolute; inset: 0; z-index: 1; animation: island-float 7s ease-in-out infinite alternate; will-change: transform; }
+.scene__tilt {
+  position: absolute; inset: 0;
+  transform: perspective(1400px) rotateY(calc(var(--mx) * 5deg)) rotateX(calc(var(--my) * -4deg));
+  transition: transform .6s var(--ease);
 }
-/* остров крупнее своего блока: пустые белые поля кадра уходят за его края (на белой странице их не видно) */
-.scene .scene__video { inset: auto; left: -9%; top: -9%; width: 118%; height: 118%; }
-.scene.is-interactive { cursor: crosshair; }
+.scene .scene__island { inset: auto; left: 8.4%; top: -2%; width: 83.2%; height: 104.3%; translate: none; transition: none; }
+@keyframes island-float { from { transform: translateY(6px); } to { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .scene__float { animation: none; } .scene__tilt { transform: none; } }
 
 /* подписи на объекте */
 .chip, .tag { z-index: 2; }
@@ -730,6 +729,7 @@ html:has(.case[open]) { overflow: hidden; }
 .form__submit { width: 100%; }
 .form__submit[disabled] { opacity: .7; cursor: progress; }
 .form__note { font-size: 12.5px; color: var(--steel); }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .form__status:empty { display: none; }
 .form__status { font-weight: 600; font-size: 15px; padding: 12px 14px; border-radius: 12px; background: var(--mist); }
 .form__status.is-error { color: var(--red-deep); background: var(--red-soft); }
