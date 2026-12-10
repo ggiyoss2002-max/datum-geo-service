@@ -761,17 +761,20 @@ html:has(.case[open]) { overflow: hidden; }
 }
 .uzmap { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-display);
   --dot: #CDD2DA; --dot-hot: var(--red); --surf: #EDEFF3; --surf-hot: #FFDDE3;
-  --edge: #EDEFF3; --edge-on: #B9BFC8; --edge-hot: var(--red); --lift: -6px; }
-/* толщина «плиты»: копия областей чуть ниже и темнее */
-.uzmap__depth { --dot: transparent; --dot-hot: transparent; --surf: #D5D9E0; --surf-hot: #C8001F;
-  --edge: #D5D9E0; --edge-on: #D5D9E0; --edge-hot: #C8001F; --lift: 0px; pointer-events: none; }
+  --edge: #EDEFF3; --edge-on: #B9BFC8; --edge-hot: var(--red); --side: transparent; --side-hot: #C8001F; --lift: -6px; }
+/* толщина «плиты»: копия областей чуть ниже, всегда одного серого цвета
+   (если красить толщину подсвеченной области, она выглядывает из-под узких соседей — например, у Хорезма) */
+.uzmap__depth { --dot: transparent; --dot-hot: transparent; --surf: #D5D9E0; --surf-hot: #D5D9E0;
+  --edge: #D5D9E0; --edge-on: #D5D9E0; --edge-hot: #D5D9E0; --side-hot: transparent; --lift: 0px; pointer-events: none; }
 .uzmap:focus, .uzmap:focus-visible { outline: none; }  /* без рамки вокруг всей карты после клика */
 /* области: обычно — только точки; навёл на карту — проступают границы, область под курсором — красная */
 .reg { transition: transform .3s var(--ease); }
 .reg__dots { fill: none; stroke: var(--dot); stroke-width: 3.6; stroke-linecap: round; transition: stroke .25s; pointer-events: none; }
 .reg__hit { fill: var(--surf); stroke: var(--edge); stroke-width: 1.2; stroke-linejoin: round; cursor: pointer; transition: fill .25s, stroke .25s; }
 .uzmap:hover, .uzmap:focus-within { --edge: var(--edge-on); }
-.reg.is-hot, .reg.is-open { --dot: var(--dot-hot); --surf: var(--surf-hot); --edge: var(--edge-hot); transform: translateY(var(--lift)); }
+.reg.is-hot, .reg.is-open { --dot: var(--dot-hot); --surf: var(--surf-hot); --edge: var(--edge-hot); --side: var(--side-hot); transform: translateY(var(--lift)); }
+/* стенка остаётся на прежнем месте области: под приподнятой областью видна красная грань, а не соседние области */
+.reg__side { --surf: var(--side); --edge: var(--side); transform: translateY(calc(var(--lift) * -1)); pointer-events: none; }  /* копия контура области (use) — красим её через переменные */
 .reg.is-hot .reg__hit, .reg.is-open .reg__hit { stroke-width: 1.8; }
 .route { fill: none; stroke: var(--red); stroke-width: 1.3; stroke-dasharray: 3 4; opacity: .45; pointer-events: none; transition: opacity .25s, stroke-width .25s; }
 .route.is-hot, .route.is-open { opacity: 1; stroke-width: 2; stroke-dasharray: none; }
