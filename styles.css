@@ -729,7 +729,7 @@ html:has(.case[open]) { overflow: hidden; }
   .scene__word { animation: word-in 1.4s var(--ease) .15s both; }
   .chip { animation: fade-up .7s var(--ease) both; }
   .chip { animation-delay: .6s; }
-  .uzmap3d { animation: map-in 1.1s var(--ease) .2s both; }
+  .uzstage { animation: map-in 1.1s var(--ease) .2s both; }
   .uzmap__routes { animation: fade-in .8s ease .9s both; }
   .hero__text > * { animation: fade-up .8s var(--ease) both; }
   .hero__text > :nth-child(2) { animation-delay: .08s; }
@@ -752,9 +752,9 @@ html:has(.case[open]) { overflow: hidden; }
    Двигается только transform всего блока — это делает видеокарта. */
 .scene--map { aspect-ratio: auto; display: flex; flex-direction: column; gap: 22px; padding-top: 64px; }
 .scene--map .chip { left: 0; top: 0; }
+.uzstage { position: relative; z-index: 1; }
 /* 3D: карта лежит под наклоном и чуть поворачивается за курсором (--mx/--my — из initScene) */
 .uzmap3d {
-  position: relative; z-index: 1;
   transform: perspective(1300px) rotateX(calc(18deg + var(--my) * -6deg)) rotateY(calc(var(--mx) * 8deg));
   transform-style: preserve-3d; transform-origin: 50% 60%;
   transition: transform .6s var(--ease);
@@ -785,6 +785,19 @@ html:has(.case[open]) { overflow: hidden; }
 .city:focus-visible .city__dot { stroke-width: 4; }
 .city--hq .city__dot { fill: var(--red); stroke: var(--white); stroke-width: 3; }
 .city--hq text { font-size: 16px; font-weight: 700; fill: var(--ink); }
+/* В наклонённом слое текст размывается, поэтому подписи рисуются обычным текстом поверх карты:
+   script.js ставит каждую ровно туда, где на наклонённой карте стоит её SVG-подпись (та остаётся прозрачной —
+   для клика и экранных дикторов). Без скрипта видны обычные SVG-подписи. */
+.uzstage.has-labels .city text { opacity: 0; }
+.uzlabels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.uzlabel {
+  position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1;
+  font-family: var(--font-display); font-weight: 600; color: var(--steel);
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px rgba(255,255,255,.9);
+  transition: color .2s;
+}
+.uzlabel.is-hot, .uzlabel.is-open, .uzlabel--hq { color: var(--ink); font-weight: 700; }
+.uzlabel[hidden] { display: none; }
 .uzmap__pulse { fill: rgba(254,0,40,.18); transform-box: fill-box; transform-origin: center; animation: hq-pulse 2.4s ease-out infinite; pointer-events: none; }
 @keyframes hq-pulse { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 
@@ -792,7 +805,7 @@ html:has(.case[open]) { overflow: hidden; }
 .uzpop {
   position: absolute; z-index: 3; left: var(--px); top: var(--py); width: max-content; min-width: 190px; max-width: 240px;
   padding: 14px 16px 14px; border-radius: 16px; background: var(--white); box-shadow: var(--shadow-lg);
-  transform: translate(var(--tx, -50%), calc(-100% - 18px)) translateZ(40px);
+  transform: translate(var(--tx, -50%), calc(-100% - 18px));
   animation: pop-in .28s var(--ease);
 }
 .uzpop[hidden] { display: none; }
@@ -813,8 +826,6 @@ html:has(.case[open]) { overflow: hidden; }
 .uzpop__cta:hover svg { transform: translateX(3px); }
 @keyframes map-in { from { opacity: 0; translate: 0 40px; } }
 @keyframes pop-in { from { opacity: 0; margin-top: 8px; } to { opacity: 1; margin-top: 0; } }
-
-/* три факта под картой */
 
 @media (prefers-reduced-motion: reduce) {
   .uzmap3d { transform: perspective(1300px) rotateX(18deg); transition: none; }

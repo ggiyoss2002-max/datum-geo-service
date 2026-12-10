@@ -363,8 +363,6 @@ function initScene() {
    sa — Самарканд, qa — Кашкадарья, su — Сурхандарья, ji — Джизак, si — Сырдарья, tr — Ташкент и область,
    nm — Наманган, an — Андижан, fe — Фергана). */
 const MAP_TRIPS = { kk: 4, xo: 3, bu: 6, na: 5, sa: 9, qa: 4, su: 3, ji: 5, si: 7, tr: 28, nm: 6, an: 5, fe: 7 };
-// где стоит точка города на карте, в процентах (считается вместе с картой, не править вручную)
-const MAP_POS = {"kk": [21.82, 37.62], "xo": [27.62, 47.99], "bu": [49.19, 68.29], "na": [54.65, 64.53], "sa": [63.7, 69.66], "qa": [56.99, 78.67], "su": [65.47, 97.37], "ji": [68.65, 64.3], "si": [74.0, 60.08], "tr": [76.62, 50.73], "nm": [90.45, 54.26], "an": [94.26, 56.77], "fe": [91.07, 61.33]};
 
 function plural(n, forms) {
   const [one, few, many] = forms.split("|");
@@ -375,20 +373,72 @@ function plural(n, forms) {
 }
 
 function initMap() {
-  const box = document.querySelector(".uzmap3d");
+  const box = document.querySelector(".uzstage");
   if (!box) return;
   const svg = box.querySelector(".uzmap");
   const pop = box.querySelector(".uzpop");
+  const layer = box.querySelector(".uzlabels");
   let hot = null;
   let open = null;
+
+  // чёткие подписи: обычный текст поверх наклонённой карты (см. styles.css → .uzlabel)
+  const labels = [...svg.querySelectorAll(".city")].map((city) => {
+    const el = document.createElement("span");
+    el.className = city.classList.contains("city--hq") ? "uzlabel uzlabel--hq" : "uzlabel";
+    el.dataset.r = city.dataset.r;
+    layer.append(el);
+    return { el, src: city.querySelector("text"), size: 0 };
+  });
+  box.classList.add("has-labels");
+
+  const dotAt = (id) => {
+    const r = svg.querySelector(`.city[data-r="${id}"] .city__dot`).getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  };
+  const placePop = (b) => {
+    const [cx, cy] = dotAt(open);
+    const x = cx - b.left, y = cy - b.top;
+    // у краёв карты окошко сдвигаем внутрь, хвостик остаётся над городом
+    const p = (x / b.width) * 100;
+    const tx = p < 22 ? 15 : p > 78 ? 85 : 50;
+    pop.style.setProperty("--px", `${Math.round(x)}px`);
+    pop.style.setProperty("--py", `${Math.round(y)}px`);
+    pop.style.setProperty("--tx", `-${tx}%`);
+    pop.style.setProperty("--ax", `${tx}%`);
+  };
+  // ставит подписи (и окошко) туда, где сейчас на наклонённой карте стоят города
+  const sync = () => {
+    const b = box.getBoundingClientRect();
+    const u = svg.clientWidth / svg.viewBox.baseVal.width;
+    const spots = labels.map(({ src }) => {
+      const cs = getComputedStyle(src);
+      if (cs.display === "none") return null;
+      const r = src.getBoundingClientRect();
+      return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top, parseFloat(cs.fontSize) * u];
+    });
+    labels.forEach((l, i) => {
+      const s = spots[i];
+      l.el.hidden = !s;
+      if (!s) return;
+      if (l.el.textContent !== l.src.textContent) l.el.textContent = l.src.textContent;
+      if (Math.abs(l.size - s[2]) > 0.05) { l.size = s[2]; l.el.style.fontSize = `${s[2].toFixed(2)}px`; }
+      l.el.style.transform = `translate(${Math.round(s[0])}px, ${Math.round(s[1])}px) translate(-50%, -50%)`;
+    });
+    if (open) placePop(b);
+  };
+  // пока карта поворачивается или город приподнимается — подписи едут следом
+  let until = 0, raf = 0;
+  const tick = () => { sync(); raf = performance.now() < until ? requestAnimationFrame(tick) : 0; };
+  const follow = (ms) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(tick); };
 
   const regOf = (el) => (el instanceof Element ? el.closest("[data-r]")?.dataset.r : null) || null;
   // is-hot — под курсором, is-open — область с открытым окошком (обе красные)
   const mark = (cls, id) => {
-    svg.querySelectorAll(`.${cls}`).forEach((el) => el.classList.remove(cls));
-    if (id) svg.querySelectorAll(`[data-r="${id}"]`).forEach((el) => el.classList.add(cls));
+    box.querySelectorAll(`.${cls}`).forEach((el) => el.classList.remove(cls));
+    if (id) box.querySelectorAll(`[data-r="${id}"]`).forEach((el) => el.classList.add(cls));
     // выделенную область рисуем последней, чтобы её красную границу не перекрывали соседние
     [open, hot].forEach((r) => { const g = r && svg.querySelector(`.reg[data-r="${r}"]`); if (g) g.parentNode.appendChild(g); });
+    follow(400);
   };
   const setHot = (id) => { if (id !== hot) { hot = id; mark("is-hot", id); } };
 
@@ -400,15 +450,9 @@ function initMap() {
     pop.querySelector(".uzpop__sub").textContent = id === "tr" ? `${t("map.sub")} · ${t("map.hq")}` : t("map.sub");
   };
   const show = (id) => {
-    const [x, y] = MAP_POS[id];
     open = id;
     fill(id);
-    pop.style.setProperty("--px", `${x}%`);
-    pop.style.setProperty("--py", `${y}%`);
-    // у краёв карты окошко сдвигаем внутрь, хвостик остаётся над городом
-    const tx = x < 22 ? 15 : x > 78 ? 85 : 50;
-    pop.style.setProperty("--tx", `-${tx}%`);
-    pop.style.setProperty("--ax", `${tx}%`);
+    placePop(box.getBoundingClientRect());
     pop.hidden = false;
     pop.style.animation = "none"; void pop.offsetWidth; pop.style.animation = "";
     mark("is-open", id);
@@ -431,7 +475,11 @@ function initMap() {
   pop.querySelector(".uzpop__cta").addEventListener("click", hide);
   document.addEventListener("click", (e) => { if (open && !box.contains(e.target)) hide(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) hide(); });
-  document.addEventListener("datum:lang", () => { if (open) fill(open); });
+  document.addEventListener("datum:lang", () => { if (open) fill(open); requestAnimationFrame(sync); });
+  box.closest(".hero")?.addEventListener("pointermove", () => follow(700), { passive: true });
+  addEventListener("resize", sync);
+  document.fonts?.ready.then(sync);
+  sync();
 }
 
 /* ---------- Проекты клиентов: клик по логотипу открывает карточку ----------
