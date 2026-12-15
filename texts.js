@@ -11,7 +11,7 @@
 window.I18N = {
   ru: {
     "meta.title": "DATUM Geo Service — инженерные изыскания в Ташкенте и по Узбекистану",
-    "meta.desc": "Геодезия, геология и лабораторные испытания грунтов для строительства. Свой автопарк, две буровые установки и лаборатория. Офис в Ташкенте.",
+    "meta.desc": "DATUM (Датум) Geo Service — геодезия, геология и лабораторные испытания грунтов для строительства. Свой автопарк, две буровые установки и лаборатория. Офис в Ташкенте.",
 
     "a11y.skip": "Перейти к содержанию",
     "a11y.menu": "Меню",
@@ -269,7 +269,7 @@ window.I18N = {
 
   uz: {
     "meta.title": "DATUM Geo Service — Toshkent va butun Oʻzbekiston boʻylab muhandislik qidiruv ishlari",
-    "meta.desc": "Qurilish uchun geodeziya, geologiya va gruntlarni laboratoriya sinovlari. Oʻz avtoparkimiz, ikkita burgʻulash qurilmasi va laboratoriya. Ofis Toshkentda.",
+    "meta.desc": "DATUM Geo Service — qurilish uchun geodeziya, geologiya va gruntlarni laboratoriya sinovlari. Oʻz avtoparkimiz, ikkita burgʻulash qurilmasi va laboratoriya. Ofis Toshkentda.",
 
     "a11y.skip": "Asosiy qismga oʻtish",
     "a11y.menu": "Menyu",

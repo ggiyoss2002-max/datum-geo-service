@@ -37,6 +37,12 @@ function applyLang(lang) {
   document.documentElement.lang = LANG;
   document.title = t("meta.title");
   document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.desc"));
+  // адрес страницы для поисковиков: у каждой языковой версии свой
+  const pageUrl = LANG === "uz" ? "https://datumgeo.uz/?lang=uz" : "https://datumgeo.uz/";
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", pageUrl);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", pageUrl);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", t("meta.title"));
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", t("meta.desc"));
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     let v = t(el.dataset.i18n);
